@@ -15,3 +15,4 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 11:23 | 18 min | Alex | Envoyer les ISO et passer l'ESXi en 10.202.67.2 après le même conflit d'adresse |
 | 11:45 | 1 h 20 | Alex | Mettre à jour le firmware du serveur 2 avec le SPP (pause de midi comprise) |
 | 13:05 | 10 min | Alex | Sortir l'ESXi de maintenance et vérifier |
+| 13:15 | 1 h 10 | Alex | Créer et installer la VM srv-docker (Debian 13) |
