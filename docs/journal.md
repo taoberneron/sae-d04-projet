@@ -19,4 +19,5 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 13:39 | 1 h 16 | Alex | Créer et installer la VM srv-win (Windows Server 2025) |
 | 14:56 | 30 min | Alex | Constater que le vCenter 8.0.1 refuse l'ESXi 8.0.3 et décider de redescendre en 8.0.1 |
 | 15:26 | 24 min | Alex | Télécharger l'ESXi 8.0.1 et le vCenter 8.0.1, créer datastore2 |
+| 22:20 | 5 min | Alex | Annuler l'installeur 8.0.1 et redémarrer sur l'ESXi existant |
 | 22:33 | 11 min | Alex | Copier srv-docker et srv-win sur datastore2 avant la réinstallation |
