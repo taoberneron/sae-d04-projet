@@ -13,3 +13,5 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 10:42 | 27 min | Alex | Installer l'ESXi 8.0.3 par l'iLO |
 | 11:09 | 14 min | Alex | Donner son adresse de gestion à l'ESXi et ouvrir l'interface web |
 | 11:23 | 18 min | Alex | Envoyer les ISO et passer l'ESXi en 10.202.67.2 après le même conflit d'adresse |
+| 11:45 | 1 h 20 | Alex | Mettre à jour le firmware du serveur 2 avec le SPP (pause de midi comprise) |
+| 13:05 | 10 min | Alex | Sortir l'ESXi de maintenance et vérifier |
