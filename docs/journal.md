@@ -17,3 +17,4 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 13:05 | 10 min | Alex | Sortir l'ESXi de maintenance et vérifier |
 | 13:15 | 1 h 10 | Alex | Créer et installer la VM srv-docker (Debian 13) |
 | 13:39 | 1 h 16 | Alex | Créer et installer la VM srv-win (Windows Server 2025) |
+| 14:56 | 30 min | Alex | Constater que le vCenter 8.0.1 refuse l'ESXi 8.0.3 et décider de redescendre en 8.0.1 |
