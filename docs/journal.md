@@ -10,3 +10,5 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 |---|---|---|---|
 | 10:00 | ≈ 15 min | Alex | Réinitialiser l'iLO du serveur 2 |
 | 10:21 | 21 min | Alex | Télécharger l'ISO ESXi 8.0 U3 HPE et vérifier son empreinte SHA256 |
+| 10:42 | 27 min | Alex | Installer l'ESXi 8.0.3 par l'iLO |
+| 11:09 | 14 min | Alex | Donner son adresse de gestion à l'ESXi et ouvrir l'interface web |
