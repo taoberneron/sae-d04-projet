@@ -36,3 +36,5 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 14:45 | 15 min | Alex | Déployer GLPI et MariaDB sur srv-docker |
 | 15:00 | 21 min | Alex | Télécharger le vCenter 8.0.1 depuis srv-docker |
 | 15:12 | ≈ 10 min | Alex | Partager 100 Go en NFS depuis srv-debian |
+| 15:24 | 14 min | Alex | Déployer et configurer le vCenter 8.0.1 (10.202.67.4) |
+| 15:45 | ≈ 5 min | Alex | Créer le datacenter DC-SAE et y rattacher l'ESXi |
