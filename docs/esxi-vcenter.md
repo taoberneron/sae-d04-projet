@@ -21,3 +21,15 @@ Dans l'écran de l'ESXi, on fixe le nom et l'adresse de gestion. On active aussi
 ![esxi-dcui-reseau](img/serveur2/esxi-dcui-reseau.png)
 
 Dans le menu de gestion de l'ESXi (2), le cadre 1 montre le nom esxi-alex et l'adresse fixe 10.202.67.2.
+
+### 3. Remettre les VM
+
+Les VM mises à l'abri sont réenregistrées depuis le disque datastore2, puis redémarrées.
+
+![esxi-vm-a-reenregistrer](img/serveur2/esxi-vm-a-reenregistrer.png)
+
+Juste après le réenregistrement (2), srv-docker et srv-win sont en erreur (1) : leur version de matériel virtuel était trop récente pour l'ESXi 8.0.1.
+
+![esxi-vm-demarrees](img/serveur2/esxi-vm-demarrees.png)
+
+Après avoir baissé la version de matériel, les deux VM sont normales (1). Les tâches du cadre 2 montrent leur démarrage à 10:53.
