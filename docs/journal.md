@@ -39,4 +39,5 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 15:24 | 14 min | Alex | Déployer et configurer le vCenter 8.0.1 (10.202.67.4) |
 | 15:45 | ≈ 5 min | Alex | Créer le datacenter DC-SAE et y rattacher l'ESXi |
 | 16:25 | ≈ 5 min | Alex | Choisir Veeam B&R Community et télécharger son ISO |
+| 17:00 | 17 min | Alex | Créer et installer la VM srv-veeam |
 | 17:18 | 26 min | Alex | Configurer srv-veeam (disque V: ReFS, adresse, RDP) |
