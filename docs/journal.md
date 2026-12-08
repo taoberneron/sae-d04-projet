@@ -31,3 +31,6 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 10:33 | 4 min | Alex | Fixer l'adresse, le nom et le SSH de l'ESXi |
 | 10:38 | 17 min | Alex | Remettre srv-docker et srv-win dans l'ESXi en matériel v20 |
 | 11:05 | ≈ 20 min | Alex | Créer la VM srv-debian |
+| 14:25 | 2 min | Alex | Lancer un premier déploiement du vCenter, interrompu (VPN trop lent) |
+| 14:44 | 1 min | Alex | Poser la clé SSH root sur srv-docker |
+| 14:45 | 15 min | Alex | Déployer GLPI et MariaDB sur srv-docker |
