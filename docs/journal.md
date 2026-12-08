@@ -34,3 +34,5 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 14:25 | 2 min | Alex | Lancer un premier déploiement du vCenter, interrompu (VPN trop lent) |
 | 14:44 | 1 min | Alex | Poser la clé SSH root sur srv-docker |
 | 14:45 | 15 min | Alex | Déployer GLPI et MariaDB sur srv-docker |
+| 15:00 | 21 min | Alex | Télécharger le vCenter 8.0.1 depuis srv-docker |
+| 15:12 | ≈ 10 min | Alex | Partager 100 Go en NFS depuis srv-debian |
