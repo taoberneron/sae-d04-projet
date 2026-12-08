@@ -21,3 +21,13 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 15:26 | 24 min | Alex | Télécharger l'ESXi 8.0.1 et le vCenter 8.0.1, créer datastore2 |
 | 22:20 | 5 min | Alex | Annuler l'installeur 8.0.1 et redémarrer sur l'ESXi existant |
 | 22:33 | 11 min | Alex | Copier srv-docker et srv-win sur datastore2 avant la réinstallation |
+ 
+## Mardi 8 décembre 2026
+ 
+| Heure | Durée | Qui | Action |
+|---|---|---|---|
+| 08:45 | 1 h 15 | Alex | Charger l'installeur ESXi 8.0.1 par l'iLO à travers le VPN |
+| 10:03 | 13 min | Alex | Installer l'ESXi 8.0.1 sur le premier SSD |
+| 10:33 | 4 min | Alex | Fixer l'adresse, le nom et le SSH de l'ESXi |
+| 10:38 | 17 min | Alex | Remettre srv-docker et srv-win dans l'ESXi en matériel v20 |
+| 11:05 | ≈ 20 min | Alex | Créer la VM srv-debian |
