@@ -41,3 +41,10 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 16:25 | ≈ 5 min | Alex | Choisir Veeam B&R Community et télécharger son ISO |
 | 17:00 | 17 min | Alex | Créer et installer la VM srv-veeam |
 | 17:18 | 26 min | Alex | Configurer srv-veeam (disque V: ReFS, adresse, RDP) |
+| 20:44 | 26 min | Alex | Installer Veeam Backup & Replication 13.2 |
+ 
+## Mercredi 9 décembre 2026
+ 
+| Heure | Durée | Qui | Action |
+|---|---|---|---|
+| 08:25 | ≈ 5 min | Alex | Décider de ne pas tester Hyper-V en imbriqué |
