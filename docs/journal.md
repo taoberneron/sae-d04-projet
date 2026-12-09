@@ -48,3 +48,4 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | Heure | Durée | Qui | Action |
 |---|---|---|---|
 | 08:25 | ≈ 5 min | Alex | Décider de ne pas tester Hyper-V en imbriqué |
+| 09:20 | 17 min | Alex | Ajouter le vCenter puis pve-sae dans Veeam |
