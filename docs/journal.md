@@ -52,3 +52,4 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 09:45 | 5 min | Alex | Sauvegarder à chaud srv-docker et srv-debian (4 min 43 s, 0 ping perdu) |
 | 09:54 | 20 min | Alex | Basculer srv-debian vers pve-sae (19 min 52 s de coupure) |
 | 10:14 | 7 min | Alex | Basculer srv-docker vers pve-sae (7 min 20 s de coupure) |
+| 12:48 | ≈ 30 min | Alex | Mettre le plan d'adressage au propre dans un tableur |
