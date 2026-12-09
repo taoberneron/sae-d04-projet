@@ -13,3 +13,11 @@
 ![veeam-worker-proxmox](img/serveur2/veeam-worker-proxmox.jpg)
 
 Le worker de Veeam sur pve-sae (10.202.67.1) est en ligne (en rouge).
+
+### 2. Restaurer srv-docker sur Proxmox
+
+srv-debian est passée la première, le 09/12 de 09:54 à 10:14, puis srv-docker de 10:14 à 10:22. Après la dernière sauvegarde, Veeam recrée la VM sur pve-sae.
+
+![veeam-restore-srv-docker](img/serveur2/veeam-restore-srv-docker.jpg)
+
+La restauration de srv-docker sur Proxmox a réussi en 2 min 33 s (1). Veeam a ajouté lui-même les pilotes VirtIO (2).
