@@ -1,0 +1,14 @@
+# Secrets : jamais dans git
+inventory/group_vars/all/vault.yml
+**/vault.yml
+*.vault
+.vault_pass*
+*.key
+*.pem
+.env
+.env.*
+# Fichiers locaux
+*.retry
+.ansible/
+__pycache__/
+.DS_Store

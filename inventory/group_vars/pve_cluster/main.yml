@@ -1,0 +1,18 @@
+---
+pve_base_chrony_client: true
+
+# Cluster corosync
+pve_cluster_name: sae-cluster
+pve_cluster_first_node: pve-n1
+pve_cluster_ceph_iface: nic1
+pve_cluster_ceph_netmask: 24
+
+# CEPH (tentacle)
+ceph_network: 10.99.0.0/24
+ceph_version: tentacle
+ceph_osd_disks:
+  - /dev/sdb
+  - /dev/sdc
+ceph_pool_name: vm-ceph
+ceph_pool_size: 3
+ceph_pool_min_size: 2

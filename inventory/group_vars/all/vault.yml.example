@@ -1,0 +1,13 @@
+---
+# Modèle sans vrai secret. Copier puis chiffrer :
+#   cp inventory/group_vars/all/vault.yml.example inventory/group_vars/all/vault.yml
+#   ansible-vault encrypt inventory/group_vars/all/vault.yml
+#   ansible-vault edit inventory/group_vars/all/vault.yml
+# vault.yml est ignoré par git (.gitignore).
+
+# Token API prometheus@pve!monitoring (cluster pve-n1..n3)
+vault_pve_exporter_token_cluster: "00000000-0000-0000-0000-000000000000"
+# Token API prometheus@pve!monitoring-sae (pve-sae)
+vault_pve_exporter_token_sae: "00000000-0000-0000-0000-000000000000"
+# Empreinte SHA-512 du mot de passe root des nouveaux nœuds (openssl passwd -6)
+vault_pve_node_root_password_hash: "$6$exemple$..."

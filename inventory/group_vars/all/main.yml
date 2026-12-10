@@ -1,0 +1,15 @@
+---
+# Valeurs communes (réseau de la salle 10.202.0.0/16)
+ansible_user: root
+sae_gateway: 10.202.255.254
+sae_dns: 10.255.255.200
+sae_admin_network: 10.202.67.0/24
+sae_ntp_server: 10.202.67.1
+sae_domain: taoalex.lan
+
+# Tout passe par pve-sae, sauf pve-sae lui-même
+ansible_ssh_common_args: >-
+  {{ '' if inventory_hostname == 'pve-sae'
+     else '-o ProxyJump=root@10.202.67.1' }}
+
+# Secrets dans group_vars/all/vault.yml (chiffré, hors git), modèle dans vault.yml.example
