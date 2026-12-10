@@ -64,3 +64,4 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 10:30 | ≈ 5 min | Alex | Passer le worker Veeam en adresse fixe 10.202.67.17 |
 | 10:35 | ≈ 5 min | Alex | Éteindre les VM de départ sur l'ESXi |
 | 10:40 | ≈ 30 min | Tao et Alex | Rassembler les captures du serveur 2 et écrire le guide « serveur 2 en clics » |
+| 15:38 | ≈ 30 min | Tao et Alex | Envoyer le point d'avancement au prof |
