@@ -21,3 +21,19 @@ srv-debian est passée la première, le 09/12 de 09:54 à 10:14, puis srv-docker
 ![veeam-restore-srv-docker](img/serveur2/veeam-restore-srv-docker.jpg)
 
 La restauration de srv-docker sur Proxmox a réussi en 2 min 33 s (1). Veeam a ajouté lui-même les pilotes VirtIO (2).
+
+### 3. Basculer srv-win en Instant Recovery
+
+srv-win démarre sur Proxmox directement depuis la sauvegarde, puis Veeam copie ses disques pendant qu'elle tourne.
+
+![veeam-instant-recovery-srv-win](img/serveur2/veeam-instant-recovery-srv-win.jpg)
+
+L'Instant Recovery de srv-win : les disques sont publiés en 1 min 32 s (2), puis la VM démarre (1).
+
+![veeam-migration-srv-win](img/serveur2/veeam-migration-srv-win.jpg)
+
+La copie finale des disques de srv-win vers Proxmox réussit (1), en 3 min 10 s (2).
+
+![veeam-journaux-srv-win](img/serveur2/veeam-journaux-srv-win.jpg)
+
+Le journal du 10/12 montre l'ordre (en rouge) : sauvegardes de srv-win, Instant Recovery à 10:22, migration à 10:25.
