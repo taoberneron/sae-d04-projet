@@ -44,3 +44,9 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | Heure | Durée | Qui | Action |
 |---|---|---|---|
 | 16:07 | ≈ 5 min | Tao | Créer le stockage veeam-ir (300 Go) sur pve-sae |
+| 16:25 | ≈ 7 min | Tao | Créer le modèle de VM 9000 avec cloud-init |
+| 16:32 | ≈ 10 min | Tao | Créer la zone SDN VXLAN saevx et y migrer une VM à chaud (14 ms d'arrêt) |
+| 16:44 | ≈ 5 min | Tao | Construire le même modèle avec Packer (VM 9001) |
+| 16:51 | ≈ 13 min | Tao | Installer pve-n4 sans intervention et l'ajouter au cluster par Ansible |
+| 17:00 | ≈ 10 min | Tao | Superviser srv-docker et srv-debian (19 cibles) |
+| 17:09 | ≈ 5 min | Tao | Ajouter Alertmanager et tester une alerte de bout en bout |
