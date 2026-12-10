@@ -50,3 +50,4 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 16:51 | ≈ 13 min | Tao | Installer pve-n4 sans intervention et l'ajouter au cluster par Ansible |
 | 17:00 | ≈ 10 min | Tao | Superviser srv-docker et srv-debian (19 cibles) |
 | 17:09 | ≈ 5 min | Tao | Ajouter Alertmanager et tester une alerte de bout en bout |
+| 17:15 | ≈ 10 min | Tao | Planifier la sauvegarde de nuit des VM de pve-sae (03:00) |
