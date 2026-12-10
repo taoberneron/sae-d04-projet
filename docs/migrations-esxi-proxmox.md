@@ -37,3 +37,11 @@ La copie finale des disques de srv-win vers Proxmox réussit (1), en 3 min 10 s 
 ![veeam-journaux-srv-win](img/serveur2/veeam-journaux-srv-win.jpg)
 
 Le journal du 10/12 montre l'ordre (en rouge) : sauvegardes de srv-win, Instant Recovery à 10:22, migration à 10:25.
+
+### 4. Éteindre les VM de départ
+
+Côté [vCenter](esxi-vcenter.md), les anciennes VM restent éteintes, pour revenir en arrière si besoin.
+
+![vcenter-vm-eteintes](img/serveur2/vcenter-vm-eteintes.jpg)
+
+Dans le vCenter, srv-debian, srv-docker et srv-win sont hors tension (en rouge). Seuls srv-veeam et le vCenter tournent encore.
