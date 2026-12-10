@@ -54,3 +54,13 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 10:14 | 7 min | Alex | Basculer srv-docker vers pve-sae (7 min 20 s de coupure) |
 | 12:48 | ≈ 30 min | Alex | Mettre le plan d'adressage au propre dans un tableur |
 | 15:29 | 3 min | Alex | Sauvegarder à chaud srv-win (2 min 52 s) |
+ 
+## Jeudi 10 décembre 2026
+ 
+| Heure | Durée | Qui | Action |
+|---|---|---|---|
+| 10:15 | 13 min | Alex | Basculer srv-win en Instant Recovery (environ 5 min 30 s de coupure) |
+| 10:25 | 3 min | Alex | Lancer Migrate to production pour srv-win (3 min 10 s, VM allumée) |
+| 10:30 | ≈ 5 min | Alex | Passer le worker Veeam en adresse fixe 10.202.67.17 |
+| 10:35 | ≈ 5 min | Alex | Éteindre les VM de départ sur l'ESXi |
+| 10:40 | ≈ 30 min | Tao et Alex | Rassembler les captures du serveur 2 et écrire le guide « serveur 2 en clics » |
