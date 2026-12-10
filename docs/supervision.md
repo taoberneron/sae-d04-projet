@@ -29,3 +29,15 @@ Le tableau « Node Exporter » (1) pour la machine kvm-nu (2). Le cadre 3 donne 
 ![fig25c-grafana-ceph](img/fig25c-grafana-ceph.png)
 
 Le tableau [CEPH](ceph.md) (1). Le cadre 2 montre HEALTHY. Le cadre 3 donne la capacité du cluster (644 Go). Le cadre 4 montre 6 OSD sur 6 en service et 0 en panne.
+
+### 3. Écrire les règles d'alerte
+
+Une règle dit quand il faut alerter : une machine qui ne répond plus, CEPH pas sain, un disque plein.
+
+![fig26b-regles](img/fig26b-regles.png)
+
+Les règles d'alerte du groupe sae-serveur1 (1). Le cadre 2 montre la règle CibleInjoignable : si une machine ne répond plus pendant 1 minute, l'alerte part. Le cadre 3 montre son état OK.
+
+![fig27-alertes](img/fig27-alertes.png)
+
+La page Alerts (1). Les quatre règles du cadre 3 (CEPH pas sain, cible injoignable, disque plein à 85 %, nœud Proxmox tombé) sont toutes au repos : aucune alerte en cours.
