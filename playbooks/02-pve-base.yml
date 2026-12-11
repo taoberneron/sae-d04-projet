@@ -1,0 +1,5 @@
+---
+- name: Base Proxmox (dépôts, chrony client, node_exporter)
+  hosts: pve_physique:pve_cluster
+  roles:
+    - pve_base

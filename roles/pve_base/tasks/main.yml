@@ -1,0 +1,62 @@
+---
+- name: Supprimer les dépôts entreprise (sans abonnement)
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop: "{{ pve_base_enterprise_files }}"
+  notify: Mettre à jour le cache apt
+
+- name: Dépôt pve-no-subscription
+  ansible.builtin.template:
+    src: proxmox.sources.j2
+    dest: /etc/apt/sources.list.d/proxmox.sources
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Mettre à jour le cache apt
+
+- name: Dépôt CEPH no-subscription
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/ceph.sources
+    content: |
+      Types: deb
+      URIs: http://download.proxmox.com/debian/ceph-{{ pve_base_ceph_release }}
+      Suites: {{ pve_base_codename }}
+      Components: no-subscription
+      Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+    owner: root
+    group: root
+    mode: "0644"
+  when: inventory_hostname in groups['pve_cluster']
+  notify: Mettre à jour le cache apt
+
+- name: Appliquer la mise à jour du cache apt maintenant
+  ansible.builtin.meta: flush_handlers
+
+- name: Installer chrony
+  ansible.builtin.apt:
+    name: chrony
+    state: present
+
+- name: Source NTP = pve-sae
+  ansible.builtin.copy:
+    dest: /etc/chrony/sources.d/pve-sae.sources
+    content: "server {{ pve_base_ntp_server }} iburst prefer\n"
+    owner: root
+    group: root
+    mode: "0644"
+  when: pve_base_chrony_client | bool
+  notify: Recharger les sources chrony
+
+- name: Installer node_exporter
+  ansible.builtin.apt:
+    name: prometheus-node-exporter
+    state: present
+  when: pve_base_node_exporter | bool
+
+- name: Démarrer node_exporter
+  ansible.builtin.service:
+    name: prometheus-node-exporter
+    state: started
+    enabled: true
+  when: pve_base_node_exporter | bool

@@ -1,0 +1,8 @@
+---
+- name: Mettre à jour le cache apt
+  ansible.builtin.apt:
+    update_cache: true
+
+- name: Recharger les sources chrony
+  ansible.builtin.command: chronyc reload sources
+  changed_when: true

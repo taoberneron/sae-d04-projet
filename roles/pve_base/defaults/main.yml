@@ -1,0 +1,10 @@
+---
+pve_base_codename: trixie
+pve_base_chrony_client: true
+pve_base_ntp_server: "{{ sae_ntp_server }}"
+pve_base_node_exporter: true
+pve_base_enterprise_files:
+  - /etc/apt/sources.list.d/pve-enterprise.sources
+  - /etc/apt/sources.list.d/pve-enterprise.list
+# Dépôt CEPH : l'installateur met le dépôt entreprise (401 sans abonnement)
+pve_base_ceph_release: tentacle
