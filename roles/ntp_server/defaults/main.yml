@@ -1,0 +1,3 @@
+---
+ntp_server_allow: "{{ sae_admin_network }}"
+ntp_server_local_stratum: 10

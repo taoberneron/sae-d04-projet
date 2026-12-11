@@ -1,0 +1,20 @@
+---
+- name: Installer chrony
+  ansible.builtin.apt:
+    name: chrony
+    state: present
+
+- name: Servir l'heure au réseau d'administration
+  ansible.builtin.template:
+    src: sae-serveur-ntp.conf.j2
+    dest: /etc/chrony/conf.d/sae-serveur-ntp.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Redémarrer chrony
+
+- name: Chrony actif
+  ansible.builtin.service:
+    name: chrony
+    state: started
+    enabled: true

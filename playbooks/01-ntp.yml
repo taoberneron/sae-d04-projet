@@ -1,0 +1,5 @@
+---
+- name: Serveur NTP sur pve-sae
+  hosts: ntp_server
+  roles:
+    - ntp_server
