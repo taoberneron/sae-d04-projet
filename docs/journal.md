@@ -65,3 +65,9 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 10:35 | ≈ 5 min | Alex | Éteindre les VM de départ sur l'ESXi |
 | 10:40 | ≈ 30 min | Tao et Alex | Rassembler les captures du serveur 2 et écrire le guide « serveur 2 en clics » |
 | 15:38 | ≈ 30 min | Tao et Alex | Envoyer le point d'avancement au prof |
+ 
+## Vendredi 11 décembre 2026
+ 
+| Heure | Durée | Qui | Action |
+|---|---|---|---|
+| 08:35 | ≈ 10 min | Tao et Alex | Noter le retour du prof |
