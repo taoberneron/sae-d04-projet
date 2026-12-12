@@ -1,0 +1,5 @@
+---
+pve_cluster_name: sae-cluster
+pve_cluster_first_node: pve-n1
+pve_cluster_ceph_iface: nic1
+pve_cluster_ceph_netmask: 24

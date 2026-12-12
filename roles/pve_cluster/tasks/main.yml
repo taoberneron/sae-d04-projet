@@ -1,0 +1,45 @@
+---
+# Prérequis manuel : clés SSH root échangées entre les nœuds.
+- name: Lien corosync/CEPH (VLAN 99 sur vmbr1 côté pve-sae)
+  ansible.builtin.blockinfile:
+    path: /etc/network/interfaces
+    marker: "# {mark} SAE lien CEPH + corosync"
+    block: |
+      auto {{ pve_cluster_ceph_iface }}
+      iface {{ pve_cluster_ceph_iface }} inet static
+        address {{ ceph_ip }}/{{ pve_cluster_ceph_netmask }}
+  notify: Recharger le réseau
+
+- name: Appliquer le réseau maintenant
+  ansible.builtin.meta: flush_handlers
+
+- name: Créer le cluster sur le premier nœud
+  ansible.builtin.command: >-
+    pvecm create {{ pve_cluster_name }}
+    --link0 {{ ceph_ip }} --link1 {{ ansible_host }}
+  args:
+    creates: /etc/corosync/corosync.conf
+  when: inventory_hostname == pve_cluster_first_node
+
+- name: Joindre les autres nœuds (un par un)
+  ansible.builtin.command: >-
+    pvecm add {{ hostvars[pve_cluster_first_node].ceph_ip }}
+    --link0 {{ ceph_ip }} --link1 {{ ansible_host }} --use_ssh 1
+  args:
+    creates: /etc/corosync/corosync.conf
+  when: inventory_hostname != pve_cluster_first_node
+  throttle: 1
+
+- name: Lire l'état du quorum
+  ansible.builtin.command: pvecm status
+  register: pve_cluster_status
+  changed_when: false
+  check_mode: false
+  run_once: true
+  delegate_to: "{{ pve_cluster_first_node }}"
+
+- name: Vérifier le quorum
+  ansible.builtin.assert:
+    that: "'Quorate:          Yes' in pve_cluster_status.stdout"
+    fail_msg: "Cluster sans quorum"
+  run_once: true

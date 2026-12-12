@@ -1,0 +1,5 @@
+---
+- name: Cluster corosync sae-cluster
+  hosts: pve_cluster
+  roles:
+    - pve_cluster
