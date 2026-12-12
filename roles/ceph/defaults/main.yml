@@ -1,0 +1,13 @@
+---
+ceph_version: tentacle
+ceph_network: 10.99.0.0/24
+ceph_first_node: "{{ pve_cluster_first_node | default('pve-n1') }}"
+# false = nœud client (paquets CEPH, sans MON ni MGR)
+ceph_daemons: true
+ceph_osd_disks:
+  - /dev/sdb
+  - /dev/sdc
+ceph_pool_name: vm-ceph
+ceph_pool_size: 3
+ceph_pool_min_size: 2
+ceph_mgr_prometheus: true

@@ -1,0 +1,5 @@
+---
+- name: CEPH (MON, MGR, OSD, pool vm-ceph 3/2)
+  hosts: pve_cluster
+  roles:
+    - ceph
