@@ -1,0 +1,29 @@
+---
+- name: Lire les stockages Proxmox
+  ansible.builtin.command: pvesm status
+  register: backup_pvesm
+  changed_when: false
+  check_mode: false
+
+- name: Ajouter le stockage NFS au cluster
+  ansible.builtin.command: >-
+    pvesm add nfs {{ backup_storage_id }}
+    --server {{ backup_nfs_server }} --export {{ backup_path }}
+    --content backup,iso,import --prune-backups keep-last={{ backup_keep_last }}
+  when: backup_storage_id not in backup_pvesm.stdout
+  changed_when: true
+
+- name: Lire les tâches de sauvegarde
+  ansible.builtin.command: pvesh get /cluster/backup --output-format json
+  register: backup_jobs
+  changed_when: false
+  check_mode: false
+
+- name: Créer la tâche vzdump quotidienne
+  ansible.builtin.command: >-
+    pvesh create /cluster/backup --id {{ backup_job_id }}
+    --schedule "{{ backup_job_schedule }}" --vmid {{ backup_job_vmids }}
+    --storage {{ backup_storage_id }} --mode snapshot --compress zstd
+    --prune-backups keep-last={{ backup_keep_last }} --enabled 1
+  when: backup_job_id not in (backup_jobs.stdout | from_json | map(attribute='id') | list)
+  changed_when: true

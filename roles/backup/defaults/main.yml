@@ -1,0 +1,21 @@
+---
+backup_zfs_dataset: vmdata/backup-sae
+backup_path: /vmdata/backup-sae
+backup_storage_id: backup-sae
+backup_nfs_server: 10.202.67.1
+backup_nfs_options: rw,no_root_squash,sync,no_subtree_check
+# Seuls les 3 nœuds du cluster ont accès à l'export
+backup_nfs_clients: "{{ groups['pve_cluster'] | map('extract', hostvars, 'ansible_host') | list }}"
+backup_keep_last: 5
+backup_job_id: sae-quotidien-vm900
+backup_job_schedule: "02:00"
+backup_job_vmids: "900"
+
+# Sauvegarde des VM et CT de pve-sae lui-même, sur rpool (stockage local) :
+# d'autres disques physiques que vmdata, où sont les disques des VM
+backup_local_storage: local
+backup_local_job_id: sae-quotidien-pvesae
+backup_local_job_schedule: "03:00"
+# 101/102/253/254 migrées par Veeam, srv-monitor, kvm-nu, srv-mail, srv-nms, CT du labo (100 = worker Veeam, exclu)
+backup_local_job_vmids: "101,102,200,201,210,220,230,231,253,254"
+backup_local_keep_last: 3

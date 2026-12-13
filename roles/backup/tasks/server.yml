@@ -1,0 +1,48 @@
+---
+- name: Lire les datasets ZFS
+  ansible.builtin.command: zfs list -H -o name
+  register: backup_zfs_list
+  changed_when: false
+  check_mode: false
+
+- name: Créer le dataset de sauvegarde
+  ansible.builtin.command: zfs create {{ backup_zfs_dataset }}
+  when: backup_zfs_dataset not in backup_zfs_list.stdout_lines
+  changed_when: true
+
+- name: Installer le serveur NFS
+  ansible.builtin.apt:
+    name: nfs-kernel-server
+    state: present
+
+- name: Dossier exports.d
+  ansible.builtin.file:
+    path: /etc/exports.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Export NFS limité aux nœuds du cluster
+  ansible.builtin.template:
+    src: sae.exports.j2
+    dest: /etc/exports.d/sae.exports
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Recharger les exports NFS
+
+- name: Lire les tâches de sauvegarde de pve-sae
+  ansible.builtin.command: pvesh get /cluster/backup --output-format json
+  register: backup_local_jobs
+  changed_when: false
+  check_mode: false
+
+- name: Créer la tâche vzdump quotidienne de pve-sae
+  ansible.builtin.command: >-
+    pvesh create /cluster/backup --id {{ backup_local_job_id }}
+    --schedule "{{ backup_local_job_schedule }}" --vmid {{ backup_local_job_vmids }}
+    --storage {{ backup_local_storage }} --mode snapshot --compress zstd
+    --prune-backups keep-last={{ backup_local_keep_last }} --enabled 1
+  when: backup_local_job_id not in (backup_local_jobs.stdout | from_json | map(attribute='id') | list)
+  changed_when: true

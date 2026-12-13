@@ -1,0 +1,5 @@
+---
+- name: Sauvegarde NFS sur ZFS et tâche vzdump
+  hosts: pve_physique:pve_cluster
+  roles:
+    - backup
