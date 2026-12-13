@@ -1,0 +1,7 @@
+---
+ha_resources:
+  - sid: "vm:900"
+    state: started
+    max_restart: 1
+    max_relocate: 1
+ha_first_node: "{{ pve_cluster_first_node | default('pve-n1') }}"

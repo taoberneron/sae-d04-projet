@@ -1,0 +1,5 @@
+---
+- name: Haute disponibilité de la VM 900
+  hosts: "{{ groups['pve_cluster'] | first }}"
+  roles:
+    - ha

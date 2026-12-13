@@ -1,0 +1,28 @@
+---
+# La VM 900 (test-ha, disque sur vm-ceph) est créée à la main avant.
+- name: Lire la configuration HA
+  ansible.builtin.command: ha-manager config
+  register: ha_config
+  changed_when: false
+  check_mode: false
+
+- name: Ajouter les ressources HA absentes
+  ansible.builtin.command: >-
+    ha-manager add {{ item.sid }} --state {{ item.state }}
+    --max_restart {{ item.max_restart }} --max_relocate {{ item.max_relocate }}
+  loop: "{{ ha_resources }}"
+  loop_control:
+    label: "{{ item.sid }}"
+  # « ha-manager config » affiche « vm: 900 »
+  when: "(item.sid | replace(':', ': ')) not in ha_config.stdout"
+  changed_when: true
+
+- name: Lire l'état HA
+  ansible.builtin.command: ha-manager status
+  register: ha_status
+  changed_when: false
+  check_mode: false
+
+- name: Afficher l'état HA
+  ansible.builtin.debug:
+    var: ha_status.stdout_lines
