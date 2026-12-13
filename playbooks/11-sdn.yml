@@ -1,0 +1,5 @@
+---
+- name: SDN, zone VXLAN saevx et VNet vxsae
+  hosts: "{{ groups['pve_cluster'] | first }}"
+  roles:
+    - sdn

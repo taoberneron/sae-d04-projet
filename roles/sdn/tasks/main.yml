@@ -1,0 +1,51 @@
+---
+- name: Lire les zones SDN
+  ansible.builtin.command: pvesh get /cluster/sdn/zones --output-format json
+  register: sdn_zones
+  changed_when: false
+  check_mode: false
+
+- name: Créer la zone VXLAN
+  ansible.builtin.command: >-
+    pvesh create /cluster/sdn/zones --zone {{ sdn_zone }} --type vxlan
+    --peers {{ sdn_zone_peers }} --mtu {{ sdn_zone_mtu }}
+  when: sdn_zone not in (sdn_zones.stdout | from_json | map(attribute='zone') | list)
+  changed_when: true
+  notify: Appliquer la configuration SDN
+
+- name: Mettre à jour la liste des nœuds de la zone (nouveau nœud)
+  ansible.builtin.command: pvesh set /cluster/sdn/zones/{{ sdn_zone }} --peers {{ sdn_zone_peers }}
+  when: >-
+    (sdn_zones.stdout | from_json | selectattr('zone', 'equalto', sdn_zone) | map(attribute='peers') | first | default(sdn_zone_peers))
+    != sdn_zone_peers
+  changed_when: true
+  notify: Appliquer la configuration SDN
+
+- name: Lire les VNet
+  ansible.builtin.command: pvesh get /cluster/sdn/vnets --output-format json
+  register: sdn_vnets
+  changed_when: false
+  check_mode: false
+
+- name: Créer le VNet
+  ansible.builtin.command: >-
+    pvesh create /cluster/sdn/vnets --vnet {{ sdn_vnet }} --zone {{ sdn_zone }}
+    --tag {{ sdn_vnet_tag }} --alias "{{ sdn_vnet_alias }}"
+  when: sdn_vnet not in (sdn_vnets.stdout | from_json | map(attribute='vnet') | list)
+  changed_when: true
+  notify: Appliquer la configuration SDN
+
+- name: Lire les sous-réseaux du VNet
+  ansible.builtin.command: pvesh get /cluster/sdn/vnets/{{ sdn_vnet }}/subnets --output-format json
+  register: sdn_subnets
+  changed_when: false
+  check_mode: false
+  failed_when: false
+
+- name: Déclarer le sous-réseau
+  ansible.builtin.command: >-
+    pvesh create /cluster/sdn/vnets/{{ sdn_vnet }}/subnets
+    --subnet {{ sdn_subnet }} --type subnet
+  when: (sdn_subnets.stdout | default('[]', true) | from_json | map(attribute='cidr') | list) | select('equalto', sdn_subnet) | list | length == 0
+  changed_when: true
+  notify: Appliquer la configuration SDN

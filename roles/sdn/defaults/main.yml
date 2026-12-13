@@ -1,0 +1,9 @@
+---
+# Zone VXLAN : les VNet traversent les nœuds par le VLAN 99 (UDP 4789)
+sdn_zone: saevx
+sdn_zone_mtu: 1450
+sdn_zone_peers: "{{ groups['pve_cluster'] | map('extract', hostvars, 'ceph_ip') | join(',') }}"
+sdn_vnet: vxsae
+sdn_vnet_tag: 100
+sdn_vnet_alias: Reseau VXLAN de test SAE
+sdn_subnet: 192.168.100.0/24

@@ -1,0 +1,5 @@
+---
+# Équivaut au bouton « Apply » de Datacenter > SDN
+- name: Appliquer la configuration SDN
+  ansible.builtin.command: pvesh set /cluster/sdn
+  changed_when: true
