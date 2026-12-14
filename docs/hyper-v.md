@@ -21,3 +21,15 @@ Les volumes créés dans l'iLO le 14/12. En rouge : le disque système (MR Volum
 ![hv-alex-disques](img/serveur2/hv-alex-disques.png)
 
 Vu de Windows : D: VM-ACTIVES et E: VM-SECOND en ReFS (1). En bas (2), chaque volume RAID apparaît comme un seul disque.
+
+### 2. Installer Windows Server et Hyper-V
+
+HV-ALEX reçoit son adresse et un accès SSH pour l'administrer à distance. Un commutateur virtuel relie les VM au réseau de la salle.
+
+![hv-alex-ip-ssh](img/serveur2/hv-alex-ip-ssh.png)
+
+Dans la console de HV-ALEX. En haut, le ping vers [pve-sae](installation-proxmox.md) passe. En rouge : l'adresse 10.202.67.3 de HV-ALEX, puis le service SSH (sshd) qui tourne, pour l'administrer à distance.
+
+![hyperv-vswitch](img/serveur2/hyperv-vswitch.png)
+
+Le commutateur vSwitch-SAE (1) est branché sur la carte 10 GbE du serveur, en réseau externe (2).
