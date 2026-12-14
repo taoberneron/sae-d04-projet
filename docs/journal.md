@@ -71,3 +71,11 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | Heure | Durée | Qui | Action |
 |---|---|---|---|
 | 08:35 | ≈ 10 min | Tao et Alex | Noter le retour du prof |
+| 09:30 | ≈ 1 h 00 | Alex | Installer XCP-ng 8.3 sur pve-sae |
+| 15:00 | ≈ 1 h 00 | Alex | Tester Incus et la mise à jour Proxmox 7.4 vers 9.3 |
+ 
+## Lundi 14 décembre 2026
+ 
+| Heure | Durée | Qui | Action |
+|---|---|---|---|
+| 08:29 | ≈ 30 min | Alex | Importer srv-veeam à froid dans Proxmox (28 min 18 s de coupure) |
