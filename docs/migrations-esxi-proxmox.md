@@ -1,8 +1,10 @@
 # Migration des VM de l'ESXi vers Proxmox
 
-*Auteur : Alex*
+*Auteur : Alex · Dates : 09/12, 10/12, 14/12 · Temps passé : ≈ 1 h 28 (détail dans le [journal](journal.md))*
 
 [Retour au rapport](../RAPPORT.md)
+
+Entre deux hyperviseurs différents, une VM ne peut pas passer sans redémarrer. On a donc réduit la coupure : [Veeam](veeam.md) copie d'abord la VM pendant qu'elle tourne, puis on l'arrête juste le temps de la dernière copie. Pour srv-win, l'Instant Recovery démarre la VM sur Proxmox directement depuis la sauvegarde. srv-veeam, qui contient les sauvegardes, est partie en dernier avec l'outil d'import de Proxmox.
 
 ## Ce qu'on a fait
 
@@ -45,3 +47,14 @@ Côté [vCenter](esxi-vcenter.md), les anciennes VM restent éteintes, pour reve
 ![vcenter-vm-eteintes](img/serveur2/vcenter-vm-eteintes.jpg)
 
 Dans le vCenter, srv-debian, srv-docker et srv-win sont hors tension (en rouge). Seuls srv-veeam et le vCenter tournent encore.
+
+## Résultat
+
+| Mesure | Résultat |
+|---|---|
+| srv-debian (09/12) | 19 min 52 s de coupure, dont 10 min pour préparer [Veeam](veeam.md) |
+| srv-docker, 64 Go (09/12) | 7 min 20 s |
+| srv-win, Instant Recovery (10/12) | environ 5 min 30 s |
+| srv-veeam, 280 Go, VM éteinte (14/12) | 28 min 18 s |
+
+Ce qu'on retient : préparer [Veeam](veeam.md) avant la première bascule, et prévoir de remettre l'adresse IP des VM Windows, qui voient une nouvelle carte réseau. La vraie migration sans coupure n'existe qu'entre deux hyperviseurs du même type (voir [migration à chaud](migration-a-chaud.md)).
