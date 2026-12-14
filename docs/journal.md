@@ -79,3 +79,6 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | Heure | Durée | Qui | Action |
 |---|---|---|---|
 | 08:29 | ≈ 30 min | Alex | Importer srv-veeam à froid dans Proxmox (28 min 18 s de coupure) |
+| 11:30 | ≈ 10 min | Alex | Vérifier les sauvegardes Veeam après le déplacement de srv-veeam |
+| 13:38 | ≈ 1 h 00 | Alex | Préparer les volumes RAID du serveur 2 dans l'iLO |
+| 14:53 | ≈ 10 min | Alex | Lancer l'installation de Windows Server par l'iLO |
