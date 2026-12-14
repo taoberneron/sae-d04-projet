@@ -1,0 +1,56 @@
+---
+# Installe windows_exporter avec le script de NetInvent (windows_exporter_installer).
+# Le script détecte AD, Hyper-V, IIS, SQL et active les bons collecteurs,
+# puis ajoute needs_reboot / storage_health / hyperv_health (tâches planifiées chaque minute).
+
+- name: Créer le dossier de dépôt du script
+  ansible.windows.win_file:
+    path: "{{ windows_exporter_stage_dir }}"
+    state: directory
+
+- name: Copier les scripts NetInvent
+  ansible.windows.win_copy:
+    src: netinvent/
+    dest: '{{ windows_exporter_stage_dir }}\'
+
+- name: Vérifier si l'installation a déjà été faite
+  ansible.windows.win_stat:
+    path: "{{ windows_exporter_version_file }}"
+  register: windows_exporter_stat
+
+- name: Lancer l'installeur (télécharge le MSI de windows_exporter si absent)
+  ansible.windows.win_shell: >-
+    powershell.exe -NoProfile -ExecutionPolicy Bypass
+    -File "{{ windows_exporter_stage_dir }}\windows_exporter_installer.ps1"
+  args:
+    chdir: "{{ windows_exporter_stage_dir }}"
+  register: windows_exporter_install
+  when: not windows_exporter_stat.stat.exists or windows_exporter_force | bool
+  changed_when: true
+
+- name: Afficher le journal de l'installeur
+  ansible.builtin.debug:
+    var: windows_exporter_install.stdout_lines
+  when: windows_exporter_install is not skipped
+
+- name: Le service windows_exporter doit tourner
+  ansible.windows.win_service:
+    name: windows_exporter
+    state: started
+    start_mode: auto
+
+- name: Le port de l'exporter doit répondre
+  ansible.windows.win_wait_for:
+    port: "{{ windows_exporter_port }}"
+    timeout: 60
+
+- name: Vérifier que les métriques sortent
+  ansible.windows.win_uri:
+    url: "http://localhost:{{ windows_exporter_port }}/metrics"
+    return_content: true
+  register: windows_exporter_metrics
+  changed_when: false
+
+- name: Lister les collecteurs actifs (pour la capture du rapport)
+  ansible.builtin.debug:
+    msg: "{{ windows_exporter_metrics.content | regex_findall('windows_exporter_collector_success\\{collector=\"([a-z_]+)\"\\} 1') }}"

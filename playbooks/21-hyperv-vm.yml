@@ -1,0 +1,7 @@
+---
+# Création d'une VM de test sur l'hôte Hyper-V (serveur 2), chronométrée.
+- name: VM de test sur Hyper-V
+  hosts: hyperv
+  gather_facts: false
+  roles:
+    - hyperv_vm

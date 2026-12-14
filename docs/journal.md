@@ -54,6 +54,7 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 10:14 | 7 min | Alex | Basculer srv-docker vers pve-sae (7 min 20 s de coupure) |
 | 12:48 | ≈ 30 min | Alex | Mettre le plan d'adressage au propre dans un tableur |
 | 15:29 | 3 min | Alex | Sauvegarder à chaud srv-win (2 min 52 s) |
+| 16:18 | ≈ 4 h 00 | Alex | Écrire les rôles Ansible windows_exporter et hyperv_vm (non lancés) |
  
 ## Jeudi 10 décembre 2026
  
@@ -82,3 +83,4 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 11:30 | ≈ 10 min | Alex | Vérifier les sauvegardes Veeam après le déplacement de srv-veeam |
 | 13:38 | ≈ 1 h 00 | Alex | Préparer les volumes RAID du serveur 2 dans l'iLO |
 | 14:53 | ≈ 10 min | Alex | Lancer l'installation de Windows Server par l'iLO |
+| 16:52 | ≈ 20 min | Alex | Installer Windows Server 2025 et Hyper-V |

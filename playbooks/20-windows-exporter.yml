@@ -1,0 +1,8 @@
+---
+# Supervision des machines Windows (srv-win, srv-veeam, hôte Hyper-V)
+# avec le script de NetInvent. Les cibles sont ensuite ajoutées au Prometheus de srv-monitor.
+- name: Supervision windows_exporter sur les machines Windows
+  hosts: windows
+  gather_facts: false
+  roles:
+    - windows_exporter

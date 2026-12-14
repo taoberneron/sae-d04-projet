@@ -1,0 +1,12 @@
+---
+# Une VM de test identique à celle créée sur Proxmox (même gabarit = comparaison juste).
+hyperv_vm_name: vm-bench-01
+hyperv_vm_cpu: 4
+hyperv_vm_memory_gb: 8
+hyperv_vm_disk_gb: 40
+hyperv_vm_generation: 2
+hyperv_vm_switch: vSwitch-SAE          # vSwitch externe relié à la carte du réseau de la salle
+hyperv_vm_path: 'D:\Hyper-V'           # volume des VM (les 4 SSD)
+hyperv_vm_iso: 'D:\ISO\debian-13.8-amd64-netinst.iso'
+hyperv_vm_secure_boot_template: MicrosoftUEFICertificateAuthority   # Linux ; MicrosoftWindows pour une VM Windows
+hyperv_vm_start: true
