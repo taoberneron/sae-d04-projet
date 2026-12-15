@@ -1,0 +1,31 @@
+---
+# Lecture seule : état du cluster, de CEPH et de la supervision.
+- name: État du cluster et de CEPH
+  hosts: "{{ groups['pve_cluster'] | first }}"
+  gather_facts: false
+  tasks:
+    - name: Lire quorum, CEPH et HA
+      ansible.builtin.command: "{{ item }}"
+      loop:
+        - pvecm status
+        - ceph health
+        - ha-manager status
+      register: verifier_cluster
+      changed_when: false
+
+    - name: Afficher
+      ansible.builtin.debug:
+        msg: "{{ verifier_cluster.results | map(attribute='stdout_lines') | list }}"
+
+- name: Cibles Prometheus
+  hosts: srv-monitor
+  gather_facts: false
+  tasks:
+    - name: Lire /api/v1/targets
+      ansible.builtin.uri:
+        url: http://localhost:9090/api/v1/targets
+      register: verifier_targets
+
+    - name: Cibles en panne
+      ansible.builtin.debug:
+        msg: "{{ verifier_targets.json.data.activeTargets | rejectattr('health', 'equalto', 'up') | map(attribute='scrapeUrl') | list }}"

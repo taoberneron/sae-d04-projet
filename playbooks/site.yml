@@ -1,0 +1,20 @@
+---
+# Ordre complet de reconstruction ; sur le cluster en service, lancer d'abord avec --check.
+- name: Étape 1 - NTP
+  ansible.builtin.import_playbook: 01-ntp.yml
+- name: Étape 2 - base Proxmox
+  ansible.builtin.import_playbook: 02-pve-base.yml
+- name: Étape 3 - cluster
+  ansible.builtin.import_playbook: 03-cluster.yml
+- name: Étape 4 - CEPH
+  ansible.builtin.import_playbook: 04-ceph.yml
+- name: Étape 5 - sauvegarde
+  ansible.builtin.import_playbook: 05-backup.yml
+- name: Étape 6 - HA
+  ansible.builtin.import_playbook: 06-ha.yml
+- name: Étape 7 - supervision
+  ansible.builtin.import_playbook: 07-monitoring.yml
+- name: Étape 8 - KVM nu
+  ansible.builtin.import_playbook: 08-kvm-nu.yml
+- name: Étape 9 - DHCP du labo
+  ansible.builtin.import_playbook: 09-lab-dhcp.yml
