@@ -90,3 +90,5 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | Heure | Durée | Qui | Action |
 |---|---|---|---|
 | 09:07 | ≈ 40 min | Alex | Copier les disques de srv-win et srv-veeam vers HV-ALEX |
+| 11:28 | ≈ 30 min | Alex | Ramener srv-win et srv-veeam sur Hyper-V (environ 15 min de coupure) |
+| 14:06 | ≈ 30 min | Alex | Relier le serveur 2 au réseau commun VXLAN (gw-hv) |
