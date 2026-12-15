@@ -1,0 +1,11 @@
+---
+galaxy_info:
+  author: Tao Berneron
+  description: KVM nu avec libvirt et Cockpit
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Debian
+      versions:
+        - trixie
+dependencies: []

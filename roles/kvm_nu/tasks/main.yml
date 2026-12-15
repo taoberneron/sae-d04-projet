@@ -1,0 +1,43 @@
+---
+- name: Attendre la fin de cloud-init (verrou apt, incident du 8 décembre)
+  ansible.builtin.command: cloud-init status --wait
+  changed_when: false
+  check_mode: false
+  failed_when: false
+
+- name: Installer KVM, libvirt et Cockpit
+  ansible.builtin.apt:
+    name: "{{ kvm_nu_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Utilisateur dans les groupes libvirt et kvm
+  ansible.builtin.user:
+    name: "{{ kvm_nu_user }}"
+    groups:
+      - libvirt
+      - kvm
+    append: true
+
+- name: Services actifs
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop:
+    - libvirtd
+    - cockpit.socket
+    - prometheus-node-exporter
+    - qemu-guest-agent
+
+- name: Vérifier /dev/kvm (virtualisation imbriquée)
+  ansible.builtin.stat:
+    path: /dev/kvm
+  register: kvm_nu_dev
+
+- name: Échouer si KVM est absent
+  ansible.builtin.assert:
+    that: kvm_nu_dev.stat.exists
+    fail_msg: "/dev/kvm absent : mettre cpu: host sur la VM 220"
+

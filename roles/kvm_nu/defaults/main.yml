@@ -1,0 +1,17 @@
+---
+kvm_nu_packages:
+  - qemu-guest-agent
+  - qemu-system-x86
+  - qemu-utils
+  - libvirt-daemon-system
+  - libvirt-clients
+  - virtinst
+  - cpu-checker
+  - cloud-image-utils
+  - cockpit
+  - cockpit-machines
+  - prometheus-node-exporter
+kvm_nu_user: debian
+# KVM imbriqué : sans smm.state=off, l'invité redémarre en boucle avant le noyau (incident du test KVM nu).
+kvm_nu_guest_features: smm.state=off
+kvm_nu_image_dir: /var/lib/libvirt/images

@@ -1,0 +1,5 @@
+---
+- name: KVM nu, libvirt et Cockpit
+  hosts: kvm-nu
+  roles:
+    - kvm_nu
