@@ -84,3 +84,9 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 13:38 | ≈ 1 h 00 | Alex | Préparer les volumes RAID du serveur 2 dans l'iLO |
 | 14:53 | ≈ 10 min | Alex | Lancer l'installation de Windows Server par l'iLO |
 | 16:52 | ≈ 20 min | Alex | Installer Windows Server 2025 et Hyper-V |
+ 
+## Mardi 15 décembre 2026
+ 
+| Heure | Durée | Qui | Action |
+|---|---|---|---|
+| 09:07 | ≈ 40 min | Alex | Copier les disques de srv-win et srv-veeam vers HV-ALEX |
