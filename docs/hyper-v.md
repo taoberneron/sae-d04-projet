@@ -33,3 +33,15 @@ Dans la console de HV-ALEX. En haut, le ping vers [pve-sae](installation-proxmox
 ![hyperv-vswitch](img/serveur2/hyperv-vswitch.png)
 
 Le commutateur vSwitch-SAE (1) est branché sur la carte 10 GbE du serveur, en réseau externe (2).
+
+### 3. Ramener srv-win et srv-veeam
+
+Leurs disques ont été convertis et copiés directement depuis pve-sae, puis elles ont redémarré sur Hyper-V.
+
+![hyperv-vm](img/serveur2/hyperv-vm.png)
+
+Sur HV-ALEX (2), les trois VM tournent (1) : gw-hv, srv-veeam et srv-win.
+
+![proxmox-vm-253-254](img/serveur2/proxmox-vm-253-254.jpg)
+
+Sur pve-sae, les copies de srv-win et srv-veeam (1) sont arrêtées (2) depuis leur retour sur Hyper-V.
