@@ -12,9 +12,17 @@ Le DHCP est interdit sur le réseau de la salle. On a donc monté un petit labo 
 
 Le conteneur lab-dhcp a une patte sur la salle et une patte dans chaque VLAN du labo.
 
+![fig09-ct200-reseau](img/fig09-ct200-reseau.png)
+
+Le conteneur lab-dhcp (1) a trois cartes réseau (cadre 4). eth0 est sur la salle, en 10.202.67.13. eth1 et eth2 sont sur vmbr1, dans les VLAN 10 et 20, avec les adresses 192.168.10.1 et 192.168.20.1 qui servent de serveur DHCP.
+
 ### 2. Vérifier avec un client
 
 Le conteneur lab-client est branché seulement sur le labo. Il doit recevoir une adresse du labo et ne pas voir la salle.
+
+![fig09c-ct201-taches](img/fig09c-ct201-taches.png)
+
+L'historique des tâches du client de test lab-client (1). Les lignes du cadre 2 sont les premiers essais, avec un avertissement. La ligne 3 est l'essai réussi : le client reçoit son adresse du labo.
 
 ## Résultat
 

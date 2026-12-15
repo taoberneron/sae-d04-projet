@@ -12,6 +12,10 @@ La VM 900 est confiée au gestionnaire de haute disponibilité de Proxmox. On a 
 
 La VM 900 est ajoutée au gestionnaire HA du [cluster](cluster.md).
 
+![fig17-ha](img/fig17-ha.png)
+
+Dans la page HA (1), le cadre 2 montre le quorum OK et le gestionnaire actif sur pve-n1, les autres nœuds en attente. Le cadre 4 montre la VM 900 protégée par la HA : si son nœud tombe, elle repart ailleurs.
+
 ### 2. Couper un nœud et chronométrer
 
 On a coupé brutalement pve-n2, qui portait la VM, et noté chaque étape jusqu'à ce que la VM réponde de nouveau.

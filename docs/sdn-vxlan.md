@@ -12,10 +12,18 @@ Le SDN de Proxmox crée des réseaux virtuels qui passent dans un tunnel VXLAN. 
 
 La zone saevx crée un réseau privé entre les VM des nœuds, dans un tunnel VXLAN.
 
+![fig24-sdn](img/fig24-sdn.png)
+
+Dans le SDN, page Zones (1), le cadre 2 montre la zone saevx, de type vxlan, avec une taille de paquet (MTU) de 1450.
+
 ### 2. Relier pve-sae au serveur 2
 
 La zone saez porte les trois réseaux communs jusqu'à gw-hv, sur [Hyper-V](hyper-v.md).
 
+
+![fig34-saez](img/fig34-saez.png)
+
+Dans le SDN de [pve-sae](installation-proxmox.md), page Zones (1), le cadre 2 montre la zone saez, de type vxlan, MTU 1450. C'est elle qui relie pve-sae au serveur 2.
 
 ![proxmox-sdn-vnets](img/serveur2/proxmox-sdn-vnets.jpg)
 

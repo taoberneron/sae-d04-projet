@@ -12,6 +12,10 @@ Pour voir ce que Proxmox ajoute, on a monté KVM seul dans une VM (kvm-nu), avec
 
 Une VM Debian, kvm-nu, avec KVM, libvirt et Cockpit installés dedans.
 
+![fig30-kvm-nu](img/fig30-kvm-nu.png)
+
+La VM kvm-nu (1), qui fait tourner KVM seul. Le cadre 2 montre ses 8 cœurs et 16 Gio de mémoire. Le cadre 3 montre son adresse, 10.202.67.15.
+
 ### 2. Créer une VM, un snapshot et un clone
 
 Dans kvm-nu, on a créé la VM debian-kvm, pris un snapshot, puis fait un clone.

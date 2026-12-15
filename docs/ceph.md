@@ -12,13 +12,25 @@ CEPH répartit les disques des VM sur les trois premiers nœuds, avec trois copi
 
 On a installé CEPH sur les trois premiers nœuds : 3 moniteurs, et 2 disques (OSD) par nœud.
 
+![fig14-osd](img/fig14-osd.png)
+
+La liste des OSD (1). Le cadre 2 montre les 6 disques, deux par nœud (pve-n1, pve-n2, pve-n3), tous up et in.
+
 ### 2. Créer le pool des VM
 
 Le pool vm-ceph garde trois copies de chaque donnée.
 
+![fig15-pools](img/fig15-pools.png)
+
+Dans les pools (1), le cadre 2 montre vm-ceph en 3/2 : chaque donnée est écrite 3 fois, et le pool continue à marcher tant qu'il en reste 2.
+
 ### 3. Casser un disque, puis un nœud
 
 Pendant qu'un ping tournait sur la VM de test 900, on a arrêté le disque osd.4, puis coupé tout le nœud pve-n3.
+
+![fig18-osd-panne](img/fig18-osd-panne.png)
+
+Pendant le test de panne, on sélectionne osd.4 sur pve-n3 (1) et on l'arrête. Les autres disques restent up : CEPH continue à servir les données avec les copies restantes.
 
 ## Résultat
 

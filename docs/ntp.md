@@ -16,6 +16,10 @@ Après les premiers tests, [CEPH](ceph.md) s'est mis en alerte : les horloges de
 
 Tous les nœuds prennent maintenant l'heure sur [pve-sae](installation-proxmox.md).
 
+![fig19-heure](img/fig19-heure.png)
+
+Dans la page Time de pve-sae (1), le cadre 2 montre le fuseau Europe/Paris et l'heure du serveur. Tous les nœuds prennent leur heure sur lui.
+
 ## Résultat
 
 | Mesure | Résultat |

@@ -12,17 +12,33 @@ Le serveur 1 (HPE DL360 Gen10 Plus) a été préparé dans l'iLO, puis Proxmox V
 
 On a installé Proxmox VE sur les deux premiers SSD, en miroir ZFS : si un disque lâche, le système tourne encore.
 
+![fig02-pve-sae-summary](img/fig02-pve-sae-summary.png)
+
+On ouvre le serveur pve-sae (1) puis son résumé (2). Le cadre 3 montre la version installée : Proxmox VE 9.3.1. En haut, on voit aussi le processeur (48 cœurs) et les 125 Gio de mémoire du serveur.
+
 ### 2. Passer sur les dépôts gratuits
 
 La première mise à jour a échoué : les dépôts par défaut demandent un abonnement payant. On les a désactivés et on a mis le dépôt gratuit.
+
+![fig03-depots](img/fig03-depots.png)
+
+Dans la liste des dépôts (1 et 2), les dépôts payants « enterprise » sont désactivés. Le cadre 3 confirme que les mises à jour arrivent bien par le dépôt gratuit. L'avertissement jaune dit seulement que ce dépôt n'est pas conseillé en production.
 
 ### 3. Créer le stockage des VM en RAID 10
 
 Les quatre autres SSD forment le pool vmdata, où vont les disques des VM.
 
+![fig05-zfs-vmdata](img/fig05-zfs-vmdata.png)
+
+Le cadre 1 montre que vmdata est en ligne, sans erreur. Les cadres 2 et 3 sont les deux miroirs de deux SSD : c'est le RAID 10. Un disque de chaque miroir peut tomber sans perte.
+
 ### 4. Créer les réseaux
 
 Un pont pour la salle, un pont isolé pour le labo et le [cluster de test](cluster.md).
+
+![fig06-reseau](img/fig06-reseau.png)
+
+Les cadres 1 et 2 montrent les deux ponts. vmbr0 est branché sur la carte nic0, reliée au switch de la salle. vmbr1 n'a aucune carte : c'est un réseau interne au serveur, pour le labo. Les deux acceptent les VLAN.
 
 ## Résultat
 
