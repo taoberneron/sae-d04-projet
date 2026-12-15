@@ -1,0 +1,5 @@
+---
+- name: DHCP du labo (CT 200)
+  hosts: lab-dhcp
+  roles:
+    - lab_dhcp

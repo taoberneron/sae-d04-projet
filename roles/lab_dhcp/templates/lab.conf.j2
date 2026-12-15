@@ -1,0 +1,17 @@
+# {{ ansible_managed }}
+# Labo isolé SAE D04 : DHCP uniquement sur les VLAN du labo
+{% for v in lab_dhcp_vlans %}
+interface={{ v.iface }}
+{% endfor %}
+except-interface={{ lab_dhcp_wan_iface }}
+no-dhcp-interface={{ lab_dhcp_wan_iface }}
+bind-interfaces
+domain={{ lab_dhcp_domain }}
+local=/{{ lab_dhcp_domain }}/
+server={{ lab_dhcp_upstream_dns }}
+{% for v in lab_dhcp_vlans %}
+dhcp-range=set:{{ v.tag }},{{ v.start }},{{ v.end }},255.255.255.0,{{ lab_dhcp_lease }}
+dhcp-option=tag:{{ v.tag }},option:router,{{ v.gw }}
+dhcp-option=tag:{{ v.tag }},option:dns-server,{{ v.gw }}
+{% endfor %}
+log-dhcp

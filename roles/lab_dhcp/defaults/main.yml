@@ -1,0 +1,9 @@
+---
+lab_dhcp_domain: lab.taoalex.lan
+lab_dhcp_upstream_dns: "{{ sae_dns }}"
+lab_dhcp_wan_iface: eth0
+lab_dhcp_lease: 12h
+# eth1 = vmbr1 tag 10, eth2 = vmbr1 tag 20 (réglé dans pct config 200)
+lab_dhcp_vlans:
+  - {tag: vlan10, iface: eth1, gw: 192.168.10.1, start: 192.168.10.100, end: 192.168.10.199}
+  - {tag: vlan20, iface: eth2, gw: 192.168.20.1, start: 192.168.20.100, end: 192.168.20.199}
