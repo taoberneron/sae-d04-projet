@@ -1,0 +1,135 @@
+# Alertes Grafana des iLO des deux serveurs (job ilo, idrac_exporter)
+# Fichier copié tel quel : les {{ $labels.x }} sont lus par Grafana, pas par Ansible.
+# Les expressions renvoient la valeur seulement quand il y a un problème : la condition C vaut > 0 série trouvée.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: ilo
+    folder: SAE D04 alertes
+    interval: 1m
+    rules:
+      - uid: sae-ilo-temperature
+        title: iLO - température trop haute
+        condition: C
+        for: 5m
+        noDataState: OK
+        execErrState: OK
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.machine }} : capteur {{ $labels.name }} trop chaud"
+        data:
+          - refId: A
+            relativeTimeRange: {from: 900, to: 0}
+            datasourceUid: prometheus-sae
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                idrac_sensors_temperature{job="ilo",name=~"(?i).*(inlet|ambient).*"} > 35 or idrac_sensors_temperature{job="ilo"} > 90
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [0]}}]
+      - uid: sae-ilo-ventilateur
+        title: iLO - ventilateur en panne
+        condition: C
+        for: 5m
+        noDataState: OK
+        execErrState: OK
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.machine }} : ventilateur {{ $labels.name }} en état {{ $labels.status }}"
+        data:
+          - refId: A
+            relativeTimeRange: {from: 900, to: 0}
+            datasourceUid: prometheus-sae
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                idrac_sensors_fan_health{job="ilo"} > 0
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [0]}}]
+      - uid: sae-ilo-alimentation
+        title: iLO - alimentation en panne
+        condition: C
+        for: 2m
+        noDataState: OK
+        execErrState: OK
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.machine }} : alimentation {{ $labels.id }} en état {{ $labels.status }}"
+        data:
+          - refId: A
+            relativeTimeRange: {from: 900, to: 0}
+            datasourceUid: prometheus-sae
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                idrac_power_supply_health{job="ilo"} > 0
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [0]}}]
+      - uid: sae-ilo-stockage
+        title: iLO - stockage ou batterie KO
+        condition: C
+        for: 5m
+        noDataState: OK
+        execErrState: OK
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.machine }} : contrôleur {{ $labels.id }} ou sa batterie en état {{ $labels.status }}"
+        data:
+          - refId: A
+            relativeTimeRange: {from: 900, to: 0}
+            datasourceUid: prometheus-sae
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                idrac_storage_controller_cache_health{job="ilo"} > 0 or idrac_storage_controller_health{job="ilo"} > 0
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [0]}}]
+      - uid: sae-ilo-etat-global
+        title: iLO - état global dégradé
+        condition: C
+        for: 5m
+        noDataState: OK
+        execErrState: OK
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.machine }} : état global {{ $labels.status }}"
+        data:
+          - refId: A
+            relativeTimeRange: {from: 900, to: 0}
+            datasourceUid: prometheus-sae
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                idrac_system_health{job="ilo"} > 0
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [0]}}]

@@ -1,0 +1,84 @@
+# Alertes Grafana des machines Windows du serveur 2 (job windows, windows_exporter)
+# Fichier copié tel quel : les {{ $labels.x }} sont lus par Grafana, pas par Ansible.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: windows
+    folder: SAE D04 alertes
+    interval: 1m
+    rules:
+      - uid: sae-win-exporter-down
+        title: Windows - exporter injoignable
+        condition: C
+        for: 2m
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: critical}
+        annotations:
+          summary: "windows_exporter de {{ $labels.machine }} ({{ $labels.instance }}) ne répond plus depuis 2 min"
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus-sae
+            model: {refId: A, expr: 'up{job="windows"}', instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: lt, params: [1]}}]
+      - uid: sae-win-service-arrete
+        title: Windows - service important arrêté
+        condition: C
+        for: 1m
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: critical}
+        annotations:
+          summary: "Le service {{ $labels.service }} est arrêté sur {{ $labels.machine }}"
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus-sae
+            model:
+              refId: A
+              instant: true
+              # services suivis par machine ; Netlogon ne tourne pas sur l'hôte Hyper-V, hors domaine
+              expr: >-
+                windows_service_state{job="windows",machine="srv-win",state="running",service=~"NTDS|DNS|DHCPServer|Kdc|Netlogon|W32Time"}
+                or windows_service_state{job="windows",machine="srv-veeam",state="running",service=~"VeeamBackupSvc|Netlogon"}
+                or windows_service_state{job="windows",machine="hyperv-alex",state="running",service=~"vmms|vmcompute"}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: lt, params: [1]}}]
+      - uid: sae-win-disque-plein
+        title: Windows - disque D ou E rempli à plus de 85 %
+        condition: C
+        for: 5m
+        noDataState: OK
+        execErrState: Error
+        labels: {severity: warning}
+        annotations:
+          summary: "Le disque {{ $labels.volume }} de {{ $labels.machine }} est rempli à plus de 85 %"
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus-sae
+            model:
+              refId: A
+              instant: true
+              expr: >-
+                100 * (1 - windows_logical_disk_free_bytes{job="windows",volume=~"D:|E:"}
+                / windows_logical_disk_size_bytes{job="windows",volume=~"D:|E:"})
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [85]}}]

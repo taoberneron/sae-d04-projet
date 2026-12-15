@@ -1,0 +1,25 @@
+[Unit]
+Description=Exportateur Redfish des iLO (idrac_exporter)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=redfish-exporter
+Group=redfish-exporter
+ExecStart=/usr/local/bin/idrac_exporter -config /etc/idrac_exporter/idrac.yml
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+CapabilityBoundingSet=
+ReadOnlyPaths=/etc/idrac_exporter
+
+[Install]
+WantedBy=multi-user.target

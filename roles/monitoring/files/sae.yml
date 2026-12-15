@@ -1,0 +1,56 @@
+groups:
+  - name: sae-serveur1
+    rules:
+      - alert: CibleInjoignable
+        # les iLO ont leurs propres règles (groupe ilo) : leurs cibles restent DOWN tant qu'aucun compte n'est saisi
+        expr: up{job!="ilo"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Cible {{ $labels.job }} {{ $labels.instance }} injoignable depuis plus d'1 min"}
+      - alert: CephPasHealthOK
+        expr: max(ceph_health_status) != 0
+        for: 1m
+        labels: {severity: warning}
+        annotations: {summary: "CEPH n'est pas HEALTH_OK (ceph_health_status = {{ $value }})"}
+      - alert: DisqueRempliPlus85
+        expr: >-
+          (1 - node_filesystem_avail_bytes{fstype!~"tmpfs|devtmpfs|overlay|squashfs|fuse.*|nfs.*"}
+          / node_filesystem_size_bytes{fstype!~"tmpfs|devtmpfs|overlay|squashfs|fuse.*|nfs.*"}) * 100 > 85
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "{{ $labels.instance }} {{ $labels.mountpoint }} rempli à plus de 85 %"}
+      - alert: NoeudPveDown
+        expr: pve_up{id=~"node/.*"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "Nœud Proxmox {{ $labels.id }} hors ligne"}
+  - name: ilo
+    rules:
+      - alert: IloTemperatureHaute
+        expr: >-
+          idrac_sensors_temperature{name=~"(?i).*(inlet|ambient).*"} > 35
+          or idrac_sensors_temperature > 90
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "{{ $labels.machine }} : capteur {{ $labels.name }} à {{ $value }} °C"}
+      - alert: IloVentilateurEnPanne
+        expr: idrac_sensors_fan_health > 0
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "{{ $labels.machine }} : ventilateur {{ $labels.name }} en état {{ $labels.status }}"}
+      - alert: IloAlimentationEnPanne
+        expr: idrac_power_supply_health > 0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "{{ $labels.machine }} : alimentation {{ $labels.id }} en état {{ $labels.status }}"}
+      - alert: IloStockageOuBatterieKO
+        # HPE ne publie pas la batterie en Redfish standard : l'état du cache du contrôleur la reflète
+        expr: idrac_storage_controller_cache_health > 0 or idrac_storage_controller_health > 0
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "{{ $labels.machine }} : contrôleur de stockage {{ $labels.id }} ou sa batterie en état {{ $labels.status }}"}
+      - alert: IloEtatGlobalDegrade
+        expr: idrac_system_health > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "{{ $labels.machine }} : état global {{ $labels.status }}"}

@@ -1,0 +1,25 @@
+---
+# Cibles, règles et Alertmanager : applicable seul, sans le vault (playbook 13)
+- name: Règles d'alerte
+  ansible.builtin.copy:
+    src: sae.yml
+    dest: /etc/prometheus/rules/sae.yml
+    owner: root
+    group: root
+    mode: "0644"
+    validate: promtool check rules %s
+  notify: Recharger Prometheus
+
+- name: Configuration Prometheus
+  ansible.builtin.template:
+    src: prometheus.yml.j2
+    dest: /etc/prometheus/prometheus.yml
+    owner: root
+    group: root
+    mode: "0644"
+    validate: promtool check config --syntax-only %s
+  notify: Recharger Prometheus
+
+- name: Alertmanager
+  ansible.builtin.include_tasks: alertmanager.yml
+  when: monitoring_alertmanager | bool

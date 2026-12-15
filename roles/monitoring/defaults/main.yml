@@ -1,0 +1,86 @@
+---
+monitoring_packages:
+  - prometheus
+  - prometheus-node-exporter
+  - python3-venv
+  - gpg
+  - curl
+  - qemu-guest-agent
+
+# Prometheus
+monitoring_scrape_interval: 15s
+monitoring_node_targets:
+  - {target: "10.202.67.1:9100", name: pve-sae}
+  - {target: "10.202.67.51:9100", name: pve-n1}
+  - {target: "10.202.67.52:9100", name: pve-n2}
+  - {target: "10.202.67.53:9100", name: pve-n3}
+  - {target: "localhost:9100", name: srv-monitor}
+  - {target: "10.202.67.15:9100", name: kvm-nu}
+  - {target: "10.202.67.54:9100", name: pve-n4}
+  - {target: "10.202.67.10:9100", name: srv-debian}
+  - {target: "10.202.67.11:9100", name: srv-docker}
+  - {target: "10.202.67.18:9100", name: srv-mail}
+  - {target: "10.202.67.19:9100", name: srv-nms}
+monitoring_ceph_targets:
+  - "10.202.67.51:9283"
+  - "10.202.67.52:9283"
+  - "10.202.67.53:9283"
+monitoring_pve_cluster_targets:
+  - 10.202.67.51
+  - 10.202.67.52
+  - 10.202.67.53
+  - 10.202.67.54
+monitoring_pve_sae_targets:
+  - 10.202.67.1
+# Serveur 2 (Hyper-V) : cibles windows_exporter, reprises de cibles-windows.yml (Alexandre)
+monitoring_windows_targets:
+  - {target: "10.202.67.12:9182", labels: {machine: srv-win, hyperviseur: hyperv}}
+  - {target: "10.202.67.16:9182", labels: {machine: srv-veeam}}
+  - {target: "10.202.67.3:9182", labels: {machine: hyperv-alex, role: hyperviseur}}
+
+# iLO des deux serveurs, lus en Redfish par idrac_exporter (mrlhansen, licence MIT).
+# Les comptes iLO (lecture seule) ne sont pas ici : ils sont saisis à la main sur srv-monitor.
+monitoring_ilo_exporter_version: "3.1.0"
+monitoring_ilo_exporter_base: https://github.com/mrlhansen/idrac_exporter/releases/download
+monitoring_ilo_exporter_file: "idrac_exporter-v{{ monitoring_ilo_exporter_version }}-linux-amd64"
+monitoring_ilo_exporter_url: "{{ monitoring_ilo_exporter_base }}/v{{ monitoring_ilo_exporter_version }}/{{ monitoring_ilo_exporter_file }}"
+monitoring_ilo_exporter_sha256: cd11dc8246a5de5ac512ed25e91084162a275afafe4d86b7498318b8adac30ed
+monitoring_ilo_exporter_listen_port: 9348
+monitoring_ilo_targets:
+  - {target: "10.202.0.128", labels: {machine: ilo-serveur1, serveur: pve-sae}}
+  - {target: "10.202.0.130", labels: {machine: ilo-serveur2, serveur: hv-alex}}
+
+# Alertmanager : les alertes y arrivent et y sont regroupées.
+# Elles sont envoyées par mail à srv-mail (variables ci-dessous).
+monitoring_alertmanager: true
+monitoring_alertmanager_listen: localhost:9093
+# Serveur mail srv-mail (VM 230, Postfix en réception seule, voir `docs/serveur-mail-pki.md`)
+monitoring_alertmanager_email_to: alertes@taoalex.lan
+monitoring_alertmanager_smarthost: 10.202.67.18:25
+monitoring_alertmanager_email_from: alertmanager@taoalex.lan
+
+# Alertes Grafana (Grafana Alerting, provisionné par fichiers) : envoi direct à srv-mail
+# en SMTP sans authentification ni TLS, comme Alertmanager
+monitoring_grafana_alerting: true
+monitoring_grafana_smtp_host: "{{ monitoring_alertmanager_smarthost }}"
+monitoring_grafana_smtp_from: grafana@taoalex.lan
+monitoring_grafana_alert_email_to: "{{ monitoring_alertmanager_email_to }}"
+
+# pve-exporter (pip, absent des paquets Debian 13)
+monitoring_pve_exporter_venv: /opt/pve-exporter
+monitoring_pve_exporter_listen: 127.0.0.1:9221
+monitoring_pve_user: prometheus@pve
+monitoring_pve_token_cluster_name: monitoring
+monitoring_pve_token_sae_name: monitoring-sae
+# Valeurs secrètes : dans vault.yml (voir vault.yml.example)
+monitoring_pve_token_cluster: "{{ vault_pve_exporter_token_cluster }}"
+monitoring_pve_token_sae: "{{ vault_pve_exporter_token_sae }}"
+
+# Grafana
+monitoring_grafana_datasource_uid: prometheus-sae
+monitoring_grafana_folder: SAE D04
+monitoring_grafana_dashboards_dir: /var/lib/grafana/dashboards
+monitoring_grafana_dashboards:
+  - 10347   # Proxmox via Prometheus
+  - 1860    # Node Exporter Full
+  - 2842    # Ceph - Cluster

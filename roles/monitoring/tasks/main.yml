@@ -1,0 +1,142 @@
+---
+- name: Installer Prometheus et les outils
+  ansible.builtin.apt:
+    name: "{{ monitoring_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Ajouter le dépôt officiel Grafana
+  ansible.builtin.deb822_repository:
+    name: grafana
+    types: deb
+    uris: https://apt.grafana.com
+    suites: stable
+    components: main
+    signed_by: https://apt.grafana.com/gpg.key
+
+- name: Installer Grafana
+  ansible.builtin.apt:
+    name: grafana
+    state: present
+    update_cache: true
+
+- name: Installer pve-exporter dans un venv
+  ansible.builtin.pip:
+    name: prometheus-pve-exporter
+    virtualenv: "{{ monitoring_pve_exporter_venv }}"
+    virtualenv_command: python3 -m venv
+
+- name: Fichier des tokens pve-exporter (600)
+  ansible.builtin.template:
+    src: pve.yml.j2
+    dest: /etc/prometheus/pve.yml
+    owner: prometheus
+    group: prometheus
+    mode: "0600"
+  no_log: true
+  notify: Redémarrer pve-exporter
+
+- name: Service pve-exporter
+  ansible.builtin.template:
+    src: prometheus-pve-exporter.service.j2
+    dest: /etc/systemd/system/prometheus-pve-exporter.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Redémarrer pve-exporter
+
+- name: Dossier des règles
+  ansible.builtin.file:
+    path: /etc/prometheus/rules
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Configuration Prometheus et Alertmanager
+  ansible.builtin.include_tasks: prometheus_config.yml
+
+- name: Provisioning Grafana (source de données)
+  ansible.builtin.template:
+    src: grafana-datasource.yaml.j2
+    dest: /etc/grafana/provisioning/datasources/prometheus-sae.yaml
+    owner: root
+    group: grafana
+    mode: "0640"
+  notify: Redémarrer Grafana
+
+- name: Provisioning Grafana (tableaux)
+  ansible.builtin.template:
+    src: grafana-dashboards.yaml.j2
+    dest: /etc/grafana/provisioning/dashboards/sae.yaml
+    owner: root
+    group: grafana
+    mode: "0640"
+  notify: Redémarrer Grafana
+
+- name: Envoi des mails de Grafana vers srv-mail
+  ansible.builtin.blockinfile:
+    path: /etc/grafana/grafana.ini
+    insertafter: '^\[smtp\]'
+    marker: "; {mark} smtp SAE (Ansible)"
+    block: |
+      enabled = true
+      host = {{ monitoring_grafana_smtp_host }}
+      from_address = {{ monitoring_grafana_smtp_from }}
+      from_name = Grafana SAE
+      startTLS_policy = NoStartTLS
+      skip_verify = true
+  when: monitoring_grafana_alerting
+  notify: Redémarrer Grafana
+
+- name: Provisioning Grafana (point de contact des alertes)
+  ansible.builtin.template:
+    src: grafana-contact.yaml.j2
+    dest: /etc/grafana/provisioning/alerting/sae-contact.yaml
+    owner: root
+    group: grafana
+    mode: "0640"
+  when: monitoring_grafana_alerting
+  notify: Redémarrer Grafana
+
+- name: Provisioning Grafana (règles d'alerte Windows)
+  ansible.builtin.copy:
+    src: grafana-alertes-windows.yaml
+    dest: /etc/grafana/provisioning/alerting/sae-windows.yaml
+    owner: root
+    group: grafana
+    mode: "0640"
+  when: monitoring_grafana_alerting and monitoring_windows_targets | length > 0
+  notify: Redémarrer Grafana
+
+- name: Dossier des tableaux
+  ansible.builtin.file:
+    path: "{{ monitoring_grafana_dashboards_dir }}"
+    state: directory
+    owner: grafana
+    group: grafana
+    mode: "0755"
+
+- name: Télécharger les tableaux grafana.com
+  ansible.builtin.get_url:
+    url: "https://grafana.com/api/dashboards/{{ item }}/revisions/latest/download"
+    dest: "/var/tmp/grafana-{{ item }}.json"
+    mode: "0644"
+  loop: "{{ monitoring_grafana_dashboards }}"
+
+- name: Supervision des iLO
+  ansible.builtin.include_tasks: ilo.yml
+  when: monitoring_ilo_targets | length > 0
+
+- name: Services actifs au démarrage
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+    daemon_reload: true
+  loop:
+    - prometheus
+    - prometheus-node-exporter
+    - prometheus-pve-exporter
+    - grafana-server

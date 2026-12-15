@@ -1,0 +1,13 @@
+---
+- name: Compte lecture seule pour pve-exporter
+  hosts: pve-sae:pve-n1
+  tasks:
+    - name: Utilisateur prometheus@pve et rôle PVEAuditor
+      ansible.builtin.include_role:
+        name: monitoring
+        tasks_from: pve_access.yml
+
+- name: Supervision sur srv-monitor
+  hosts: srv-monitor
+  roles:
+    - monitoring

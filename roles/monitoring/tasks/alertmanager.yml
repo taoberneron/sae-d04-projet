@@ -1,0 +1,21 @@
+---
+- name: Installer Alertmanager
+  ansible.builtin.apt:
+    name: prometheus-alertmanager
+    state: present
+
+- name: Configuration Alertmanager
+  ansible.builtin.template:
+    src: alertmanager.yml.j2
+    dest: /etc/prometheus/alertmanager.yml
+    owner: root
+    group: root
+    mode: "0644"
+    validate: amtool check-config %s
+  notify: Recharger Alertmanager
+
+- name: Alertmanager actif
+  ansible.builtin.service:
+    name: prometheus-alertmanager
+    state: started
+    enabled: true

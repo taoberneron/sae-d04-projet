@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+apiVersion: 1
+providers:
+  - name: {{ monitoring_grafana_folder }}
+    folder: {{ monitoring_grafana_folder }}
+    type: file
+    options:
+      path: {{ monitoring_grafana_dashboards_dir }}

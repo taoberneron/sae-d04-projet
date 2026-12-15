@@ -1,0 +1,19 @@
+# Point de contact des alertes Grafana : la boîte des alertes sur srv-mail
+apiVersion: 1
+contactPoints:
+  - orgId: 1
+    name: srv-mail alertes
+    receivers:
+      - uid: sae-mail-alertes
+        type: email
+        settings:
+          addresses: {{ monitoring_grafana_alert_email_to }}
+          singleEmail: false
+        disableResolveMessage: false
+policies:
+  - orgId: 1
+    receiver: srv-mail alertes
+    group_by: [grafana_folder, alertname]
+    group_wait: 30s
+    group_interval: 5m
+    repeat_interval: 4h

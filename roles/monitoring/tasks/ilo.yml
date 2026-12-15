@@ -1,0 +1,81 @@
+---
+# Supervision des iLO : idrac_exporter (Redfish) sous un utilisateur dédié, sans droits root.
+# Les comptes iLO ne passent jamais par Ansible : ils sont saisis à la main sur srv-monitor.
+- name: Utilisateur dédié de l'exportateur iLO
+  ansible.builtin.user:
+    name: redfish-exporter
+    system: true
+    create_home: false
+    home: /nonexistent
+    shell: /usr/sbin/nologin
+
+- name: Télécharger idrac_exporter (empreinte vérifiée)
+  ansible.builtin.get_url:
+    url: "{{ monitoring_ilo_exporter_url }}"
+    dest: /usr/local/bin/idrac_exporter
+    checksum: "sha256:{{ monitoring_ilo_exporter_sha256 }}"
+    owner: root
+    group: root
+    mode: "0755"
+  notify: Redémarrer l'exportateur iLO
+
+- name: Dossier de configuration de l'exportateur iLO
+  ansible.builtin.file:
+    path: /etc/idrac_exporter
+    state: directory
+    owner: redfish-exporter
+    group: redfish-exporter
+    mode: "0700"
+
+- name: Configuration de départ, sans compte iLO (jamais écrasée ensuite)
+  ansible.builtin.copy:
+    dest: /etc/idrac_exporter/idrac.yml
+    owner: redfish-exporter
+    group: redfish-exporter
+    mode: "0600"
+    force: false
+    content: |
+      address: 127.0.0.1
+      port: {{ monitoring_ilo_exporter_listen_port }}
+      timeout: 30
+      hosts: {}
+      metrics:
+        system: {enabled: true}
+        sensors: {enabled: true}
+        power: {enabled: true}
+        storage: {enabled: true}
+        manager: {enabled: true}
+
+- name: Service de l'exportateur iLO
+  ansible.builtin.template:
+    src: idrac-exporter.service.j2
+    dest: /etc/systemd/system/idrac-exporter.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Redémarrer l'exportateur iLO
+
+- name: Exportateur iLO actif au démarrage
+  ansible.builtin.systemd_service:
+    name: idrac-exporter
+    state: started
+    enabled: true
+    daemon_reload: true
+
+- name: Tableau Grafana des iLO
+  ansible.builtin.copy:
+    src: grafana-ilo.json
+    dest: "{{ monitoring_grafana_dashboards_dir }}/sae-ilo.json"
+    owner: grafana
+    group: grafana
+    mode: "0644"
+
+- name: Provisioning Grafana (règles d'alerte iLO)
+  ansible.builtin.copy:
+    src: grafana-alertes-ilo.yaml
+    dest: /etc/grafana/provisioning/alerting/sae-ilo.yaml
+    owner: root
+    group: grafana
+    mode: "0640"
+  when: monitoring_grafana_alerting
+  notify: Redémarrer Grafana

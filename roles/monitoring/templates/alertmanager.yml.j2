@@ -1,0 +1,20 @@
+# {{ ansible_managed }}
+{% if monitoring_alertmanager_smarthost %}
+global:
+  smtp_smarthost: '{{ monitoring_alertmanager_smarthost }}'
+  smtp_from: '{{ monitoring_alertmanager_email_from }}'
+  smtp_require_tls: false
+{% endif %}
+route:
+  receiver: sae
+  group_by: [alertname, instance]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+receivers:
+  - name: sae
+{% if monitoring_alertmanager_email_to %}
+    email_configs:
+      - to: '{{ monitoring_alertmanager_email_to }}'
+        send_resolved: true
+{% endif %}
