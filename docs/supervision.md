@@ -41,3 +41,7 @@ Les règles d'alerte du groupe sae-serveur1 (1). Le cadre 2 montre la règle Cib
 ![fig27-alertes](img/fig27-alertes.png)
 
 La page Alerts (1). Les quatre règles du cadre 3 (CEPH pas sain, cible injoignable, disque plein à 85 %, nœud Proxmox tombé) sont toutes au repos : aucune alerte en cours.
+
+### 4. Recevoir l'alerte par mail
+
+Alertmanager envoie le mail à srv-mail (voir [serveur mail](serveur-mail-pki.md)).
