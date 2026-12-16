@@ -33,3 +33,15 @@ L'étendue 10.10.120.0 du VLAN 120 est active (en rouge).
 ![dhcp-options-vlan120](img/serveur2/dhcp-options-vlan120.png)
 
 Les options données aux clients (en rouge) : la passerelle 10.10.120.254, le DNS et le [NTP](ntp.md) sur srv-win (10.202.67.12), et le domaine taoalex.lan.
+
+### 4. Déployer l'agent GLPI par GPO
+
+Au démarrage, chaque poste du domaine installe l'agent [GLPI](glpi-nfs.md).
+
+![gpo-agent-glpi](img/serveur2/gpo-agent-glpi.png)
+
+La GPO Agent GLPI (2) est liée au domaine, en deuxième position (1).
+
+![gpo-agent-glpi-script](img/serveur2/gpo-agent-glpi-script.png)
+
+Dans les paramètres de la GPO, un script de démarrage (1) : install-glpi-agent.cmd (2).
