@@ -1,8 +1,10 @@
 # Schéma Isomesh
 
-*Auteur : Tao*
+*Auteur : Tao · Dates : 14/12, 16/12 · Temps passé : ≈ 45 min (détail dans le [journal](journal.md))*
 
 [Retour au rapport](../RAPPORT.md)
+
+Le sujet demandait un schéma de l'infrastructure avec Isomesh. Il tourne dans Docker sur [srv-monitor](supervision.md). Le schéma part de l'inventaire réel, puis on y a ajouté le serveur 2, le domaine et un poste client.
 
 ## Ce qu'on a fait
 
@@ -29,3 +31,16 @@ Le 16/12, on a ajouté [HV-ALEX](hyper-v.md), ses VM et les trois réseaux commu
 ![20261216-0809_isomesh-serveurs-1-et-2](img/20261216-0809_isomesh-serveurs-1-et-2.png)
 
 Le schéma du 16/12 au matin : le serveur 1 et ses VM, le serveur 2 (HV-ALEX) et ses VM, et les trois réseaux communs SERVEURS, CLIENTS et ADMIN.
+
+### 4. Ajouter le domaine et un poste client
+
+![20261216-1410_isomesh-papa-srv-debian](img/20261216-1410_isomesh-papa-srv-debian.png)
+
+Le même schéma l'après-midi : le poste d'Alex est ajouté dans le VLAN 120 CLIENTS, avec le domaine [taoalex.lan](domaine-ad-dhcp-gpo.md).
+
+## Résultat
+
+| Mesure | Résultat |
+|---|---|
+| Schéma du 16/12 | 7 zones, 35 liaisons, 0 erreur |
+| Conteneur | lecture seule, droits réduits, 512 Mo au plus |
