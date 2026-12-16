@@ -1,0 +1,9 @@
+# À ajouter dans prometheus.yml de srv-monitor (ou dans les variables du rôle monitoring de Tao)
+- job_name: windows
+  static_configs:
+    - targets: ['10.202.67.12:9182']
+      labels: {machine: srv-win, hyperviseur: proxmox}
+    - targets: ['10.202.67.16:9182']
+      labels: {machine: srv-veeam}
+    - targets: ['10.202.67.3:9182']
+      labels: {machine: hyperv-alex, role: hyperviseur}

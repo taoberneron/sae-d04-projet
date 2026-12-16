@@ -45,3 +45,11 @@ La page Alerts (1). Les quatre règles du cadre 3 (CEPH pas sain, cible injoigna
 ### 4. Recevoir l'alerte par mail
 
 Alertmanager envoie le mail à srv-mail (voir [serveur mail](serveur-mail-pki.md)).
+
+### 5. Ajouter les machines Windows
+
+Le 16/12, les trois machines Windows du serveur 2 sont entrées dans la supervision.
+
+![20261216-1336_prometheus-cibles-windows](img/20261216-1336_prometheus-cibles-windows.png)
+
+Dans Prometheus, le job windows : [HV-ALEX](hyper-v.md), srv-win et srv-veeam, les trois machines Windows du serveur 2, sont UP.
