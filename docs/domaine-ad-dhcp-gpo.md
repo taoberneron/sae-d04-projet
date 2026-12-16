@@ -21,3 +21,15 @@ Chaque serveur a son nom dans la zone taoalex.lan.
 ![dns-zone-taoalex](img/serveur2/dns-zone-taoalex.png)
 
 La zone taoalex.lan (1) contient les adresses de tous les serveurs (2) : hv-alex, [pve-sae](installation-proxmox.md), srv-debian, srv-docker, srv-veeam et srv-win.
+
+### 3. Distribuer les adresses du VLAN 120
+
+Le DHCP de srv-win donne les adresses aux postes clients.
+
+![dhcp-etendue-vlan120](img/serveur2/dhcp-etendue-vlan120.png)
+
+L'étendue 10.10.120.0 du VLAN 120 est active (en rouge).
+
+![dhcp-options-vlan120](img/serveur2/dhcp-options-vlan120.png)
+
+Les options données aux clients (en rouge) : la passerelle 10.10.120.254, le DNS et le [NTP](ntp.md) sur srv-win (10.202.67.12), et le domaine taoalex.lan.
