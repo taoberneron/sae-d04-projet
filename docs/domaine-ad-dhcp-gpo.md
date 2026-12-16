@@ -1,8 +1,10 @@
 # Domaine taoalex.lan
 
-*Auteur : Alex*
+*Auteur : Alex · Dates : 15/12, 16/12 · Temps passé : ≈ 1 h 15 (détail dans le [journal](journal.md))*
 
 [Retour au rapport](../RAPPORT.md)
+
+Les deux serveurs partagent un même domaine Active Directory, taoalex.lan. srv-win en est le contrôleur : elle porte l'annuaire, le DNS, le DHCP du VLAN 120 (clients) et l'heure du domaine, qu'elle prend sur [pve-sae](installation-proxmox.md) car le réseau de l'école bloque le [NTP](ntp.md) de Windows. Une GPO déploie l'agent [GLPI](glpi-nfs.md).
 
 ## Ce qu'on a fait
 
@@ -45,3 +47,15 @@ La GPO Agent GLPI (2) est liée au domaine, en deuxième position (1).
 ![gpo-agent-glpi-script](img/serveur2/gpo-agent-glpi-script.png)
 
 Dans les paramètres de la GPO, un script de démarrage (1) : install-glpi-agent.cmd (2).
+
+## Résultat
+
+| Mesure | Résultat |
+|---|---|
+| srv-veeam | jointe au domaine sans changer de nom |
+| DHCP du VLAN 120 | un client de test reçoit 10.10.120.50 |
+| DNS | les noms des serveurs répondent depuis [pve-sae](installation-proxmox.md) |
+| srv-debian | jointe au domaine le 16/12 |
+| GPO Agent [GLPI](glpi-nfs.md) | PAPA inventorié dans GLPI le 16/12 |
+
+Incident : la commande de création du domaine a d'abord été lancée sur [HV-ALEX](hyper-v.md) au lieu de srv-win. On a retiré les rôles de HV-ALEX et refait la création sur srv-win.
