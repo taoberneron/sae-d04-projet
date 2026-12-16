@@ -1,0 +1,124 @@
+date;heure;duree_min;duree;qui;theme;action
+07/12/2026;09:12;70;mesurée;Tao;Proxmox et cluster;Inventorier le serveur 1 dans l'iLO et installer Proxmox VE sur deux SSD en miroir ZFS
+07/12/2026;10:00;15;estimée;Alex;ESXi et vCenter;Réinitialiser l'iLO du serveur 2
+07/12/2026;10:21;21;mesurée;Alex;ESXi et vCenter;Télécharger l'ISO ESXi 8.0 U3 HPE et vérifier son empreinte SHA256
+07/12/2026;10:22;21;mesurée;Tao;Réseau;Passer pve-sae de 10.202.8.1 à 10.202.67.1 après un conflit d'adresse
+07/12/2026;10:35;30;estimée;Tao;Réseau;Faire le plan d'adressage du groupe (10.202.67.0/24)
+07/12/2026;10:42;27;mesurée;Alex;ESXi et vCenter;Installer l'ESXi 8.0.3 par l'iLO
+07/12/2026;11:09;14;mesurée;Alex;ESXi et vCenter;Donner son adresse de gestion à l'ESXi et ouvrir l'interface web
+07/12/2026;11:23;18;mesurée;Alex;Réseau;Envoyer les ISO et passer l'ESXi en 10.202.67.2 après le même conflit d'adresse
+07/12/2026;11:45;80;mesurée;Alex;ESXi et vCenter;Mettre à jour le firmware du serveur 2 avec le SPP (pause de midi comprise)
+07/12/2026;11:46;139;mesurée;Tao;Proxmox et cluster;Tenter la mise à jour SPP du serveur 1, abandonnée (outil bloqué à l'inventaire)
+07/12/2026;13:05;10;mesurée;Alex;ESXi et vCenter;Sortir l'ESXi de maintenance et vérifier
+07/12/2026;13:15;70;mesurée;Alex;ESXi et vCenter;Créer et installer la VM srv-docker (Debian 13)
+07/12/2026;13:39;76;mesurée;Alex;ESXi et vCenter;Créer et installer la VM srv-win (Windows Server 2025)
+07/12/2026;14:20;20;mesurée;Tao;Proxmox et cluster;Passer sur les dépôts gratuits et mettre Proxmox à jour (9.3.1)
+07/12/2026;14:45;12;mesurée;Tao;Proxmox et cluster;Créer le stockage des VM vmdata en RAID 10 ZFS
+07/12/2026;14:56;30;mesurée;Alex;ESXi et vCenter;Constater que le vCenter 8.0.1 refuse l'ESXi 8.0.3 et décider de redescendre en 8.0.1
+07/12/2026;14:58;4;mesurée;Tao;Réseau;Créer les ponts réseau vmbr0 (VLAN) et vmbr1 (isolé)
+07/12/2026;15:07;10;mesurée;Tao;Proxmox et cluster;Télécharger l'ISO des pilotes VirtIO
+07/12/2026;15:18;4;mesurée;Tao;Supervision;Installer node_exporter sur pve-sae et créer le compte de lecture prometheus@pve
+07/12/2026;15:26;24;mesurée;Alex;ESXi et vCenter;Télécharger l'ESXi 8.0.1 et le vCenter 8.0.1, créer datastore2
+07/12/2026;15:28;11;mesurée;Tao;Réseau;Créer le conteneur lab-dhcp, tester le DHCP des VLAN 10 et 20 et l'isolement
+07/12/2026;15:40;51;mesurée;Tao;Proxmox et cluster;Créer les VM pve-n1 à pve-n3 et y installer Proxmox
+07/12/2026;16:31;8;mesurée;Tao;Proxmox et cluster;Former le cluster sae-cluster
+07/12/2026;16:39;6;mesurée;Tao;Proxmox et cluster;Installer CEPH (3 moniteurs, 6 OSD) et créer le pool vm-ceph
+07/12/2026;16:45;10;estimée;Tao;Proxmox et cluster;Créer la VM de test 900 sur CEPH
+07/12/2026;22:20;5;mesurée;Alex;ESXi et vCenter;Annuler l'installeur 8.0.1 et redémarrer sur l'ESXi existant
+07/12/2026;22:33;11;mesurée;Alex;ESXi et vCenter;Copier srv-docker et srv-win sur datastore2 avant la réinstallation
+08/12/2026;08:40;6;mesurée;Tao;Proxmox et cluster;Ouvrir l'accès SSH par clé et relever l'état du cluster
+08/12/2026;08:45;75;mesurée;Alex;ESXi et vCenter;Charger l'installeur ESXi 8.0.1 par l'iLO à travers le VPN
+08/12/2026;08:46;1;mesurée;Tao;Tests;Prendre un snapshot des nœuds avant les tests
+08/12/2026;08:48;4;estimée;Tao;Tests;Migrer à chaud la VM 900 (10,8 s, 11 ms d'arrêt)
+08/12/2026;08:52;3;mesurée;Tao;Tests;Corriger le décalage d'heure qui mettait CEPH en alerte
+08/12/2026;09:07;6;mesurée;Tao;Tests;Mettre la VM 900 en HA et couper pve-n2 à 09:08:59 (relance en 2 min 59 s)
+08/12/2026;09:16;2;mesurée;Tao;Proxmox et cluster;Faire de pve-sae le serveur d'heure des nœuds
+08/12/2026;09:17;15;mesurée;Tao;Tests;Couper un disque puis un nœud CEPH (0 ping perdu)
+08/12/2026;09:36;4;mesurée;Tao;Tests;Sauvegarder puis restaurer la VM 900 (11,9 s puis 6,7 s)
+08/12/2026;09:43;20;mesurée;Tao;Supervision;Monter srv-monitor : Prometheus, Grafana et 4 règles d'alerte
+08/12/2026;10:03;13;mesurée;Alex;ESXi et vCenter;Installer l'ESXi 8.0.1 sur le premier SSD
+08/12/2026;10:07;58;mesurée;Tao;Autres hyperviseurs;Installer KVM seul, cloner une VM et la migrer vers Proxmox
+08/12/2026;10:33;4;mesurée;Alex;ESXi et vCenter;Fixer l'adresse, le nom et le SSH de l'ESXi
+08/12/2026;10:38;17;mesurée;Alex;ESXi et vCenter;Remettre srv-docker et srv-win dans l'ESXi en matériel v20
+08/12/2026;10:51;54;mesurée;Tao;Tests;Mesurer les disques avec fio (ZFS VirtIO, SATA émulé, CEPH)
+08/12/2026;11:05;20;estimée;Alex;ESXi et vCenter;Créer la VM srv-debian
+08/12/2026;14:25;2;mesurée;Alex;ESXi et vCenter;Lancer un premier déploiement du vCenter, interrompu (VPN trop lent)
+08/12/2026;14:44;1;mesurée;Alex;ESXi et vCenter;Poser la clé SSH root sur srv-docker
+08/12/2026;14:45;15;mesurée;Alex;ESXi et vCenter;Déployer GLPI et MariaDB sur srv-docker
+08/12/2026;15:00;21;mesurée;Alex;ESXi et vCenter;Télécharger le vCenter 8.0.1 depuis srv-docker
+08/12/2026;15:12;10;estimée;Alex;ESXi et vCenter;Partager 100 Go en NFS depuis srv-debian
+08/12/2026;15:24;14;mesurée;Alex;ESXi et vCenter;Déployer et configurer le vCenter 8.0.1 (10.202.67.4)
+08/12/2026;15:45;5;estimée;Alex;ESXi et vCenter;Créer le datacenter DC-SAE et y rattacher l'ESXi
+08/12/2026;16:25;5;estimée;Alex;Migration VMware;Choisir Veeam B&R Community et télécharger son ISO
+08/12/2026;17:00;17;mesurée;Alex;Migration VMware;Créer et installer la VM srv-veeam
+08/12/2026;17:18;26;mesurée;Alex;Migration VMware;Configurer srv-veeam (disque V: ReFS, adresse, RDP)
+08/12/2026;20:44;26;mesurée;Alex;Migration VMware;Installer Veeam Backup & Replication 13.2
+09/12/2026;08:25;5;estimée;Alex;Hyper-V et domaine;Décider de ne pas tester Hyper-V en imbriqué
+09/12/2026;09:20;17;mesurée;Alex;Migration VMware;Ajouter le vCenter puis pve-sae dans Veeam
+09/12/2026;09:45;5;mesurée;Alex;Migration VMware;Sauvegarder à chaud srv-docker et srv-debian (4 min 43 s, 0 ping perdu)
+09/12/2026;09:54;20;mesurée;Alex;Migration VMware;Basculer srv-debian vers pve-sae (19 min 52 s de coupure)
+09/12/2026;10:14;7;mesurée;Alex;Migration VMware;Basculer srv-docker vers pve-sae (7 min 20 s de coupure)
+09/12/2026;12:48;30;estimée;Alex;Réseau;Mettre le plan d'adressage au propre dans un tableur
+09/12/2026;15:29;3;mesurée;Alex;Migration VMware;Sauvegarder à chaud srv-win (2 min 52 s)
+09/12/2026;16:07;5;estimée;Tao;Migration VMware;Créer le stockage veeam-ir (300 Go) sur pve-sae
+09/12/2026;16:18;240;estimée;Alex;Ansible;Écrire les rôles Ansible windows_exporter et hyperv_vm (non lancés)
+09/12/2026;16:25;7;estimée;Tao;Proxmox et cluster;Créer le modèle de VM 9000 avec cloud-init
+09/12/2026;16:32;10;estimée;Tao;Réseau;Créer la zone SDN VXLAN saevx et y migrer une VM à chaud (14 ms d'arrêt)
+09/12/2026;16:44;5;estimée;Tao;Proxmox et cluster;Construire le même modèle avec Packer (VM 9001)
+09/12/2026;16:51;13;estimée;Tao;Ansible;Installer pve-n4 sans intervention et l'ajouter au cluster par Ansible
+09/12/2026;17:00;10;estimée;Tao;Supervision;Superviser srv-docker et srv-debian (19 cibles)
+09/12/2026;17:09;5;estimée;Tao;Supervision;Ajouter Alertmanager et tester une alerte de bout en bout
+09/12/2026;17:15;10;estimée;Tao;Tests;Planifier la sauvegarde de nuit des VM de pve-sae (03:00)
+10/12/2026;10:15;13;mesurée;Alex;Migration VMware;Basculer srv-win en Instant Recovery (environ 5 min 30 s de coupure)
+10/12/2026;10:25;3;mesurée;Alex;Migration VMware;Lancer Migrate to production pour srv-win (3 min 10 s, VM allumée)
+10/12/2026;10:30;5;estimée;Alex;Migration VMware;Passer le worker Veeam en adresse fixe 10.202.67.17
+10/12/2026;10:35;5;estimée;Alex;Migration VMware;Éteindre les VM de départ sur l'ESXi
+10/12/2026;10:40;15;estimée;Tao;Gestion de projet et rapport;Rassembler les captures du serveur 2 et écrire le guide « serveur 2 en clics »
+10/12/2026;10:40;15;estimée;Alex;Gestion de projet et rapport;Rassembler les captures du serveur 2 et écrire le guide « serveur 2 en clics »
+10/12/2026;15:38;15;estimée;Tao;Gestion de projet et rapport;Envoyer le point d'avancement au prof
+10/12/2026;15:38;15;estimée;Alex;Gestion de projet et rapport;Envoyer le point d'avancement au prof
+11/12/2026;08:35;5;estimée;Tao;Gestion de projet et rapport;Noter le retour du prof
+11/12/2026;08:35;5;estimée;Alex;Gestion de projet et rapport;Noter le retour du prof
+11/12/2026;09:30;60;estimée;Alex;Autres hyperviseurs;Installer XCP-ng 8.3 sur pve-sae
+11/12/2026;09:54;20;estimée;Tao;Ansible;Écrire le rôle Ansible du serveur NTP
+11/12/2026;11:32;20;estimée;Tao;Ansible;Écrire le rôle Ansible de base des nœuds
+11/12/2026;13:49;42;estimée;Tao;Autres hyperviseurs;Rédiger la page KVM : la machine KVM seule (testée le 08/12)
+11/12/2026;14:42;40;estimée;Tao;Autres hyperviseurs;Rédiger la page KVM : VM, snapshot et clone
+11/12/2026;15:00;60;estimée;Alex;Autres hyperviseurs;Tester Incus et la mise à jour Proxmox 7.4 vers 9.3
+11/12/2026;15:29;40;estimée;Tao;Autres hyperviseurs;Rédiger la page KVM : migration vers Proxmox
+12/12/2026;11:56;20;estimée;Tao;Ansible;Écrire le rôle Ansible du cluster
+12/12/2026;16:28;20;estimée;Tao;Ansible;Écrire le rôle Ansible de CEPH
+13/12/2026;12:42;20;estimée;Tao;Ansible;Écrire le rôle Ansible de la sauvegarde
+13/12/2026;16:04;20;estimée;Tao;Ansible;Écrire le rôle Ansible de la haute disponibilité
+13/12/2026;17:43;20;estimée;Tao;Ansible;Écrire le rôle Ansible du SDN
+14/12/2026;08:29;30;estimée;Alex;Migration VMware;Importer srv-veeam à froid dans Proxmox (28 min 18 s de coupure)
+14/12/2026;09:28;20;estimée;Tao;Réseau;Créer la zone SDN saez vers le serveur 2
+14/12/2026;10:00;15;estimée;Tao;Supervision;Créer srv-mail et recevoir les alertes par mail (1 min 38 s)
+14/12/2026;10:50;30;estimée;Tao;Réseau;Relever le réseau et dessiner le schéma Isomesh
+14/12/2026;10:55;25;estimée;Tao;Supervision;Créer la VM de LibreNMS
+14/12/2026;11:30;10;estimée;Alex;Migration VMware;Vérifier les sauvegardes Veeam après le déplacement de srv-veeam
+14/12/2026;13:38;60;estimée;Alex;Hyper-V et domaine;Préparer les volumes RAID du serveur 2 dans l'iLO
+14/12/2026;13:50;10;estimée;Tao;Supervision;Laisser LibreNMS découvrir les machines et obtenir la carte des liens
+14/12/2026;14:53;10;estimée;Alex;Hyper-V et domaine;Lancer l'installation de Windows Server par l'iLO
+14/12/2026;15:00;10;estimée;Tao;Réseau;Signer les certificats des Proxmox avec notre autorité de certification
+14/12/2026;16:52;20;estimée;Alex;Hyper-V et domaine;Installer Windows Server 2025 et Hyper-V
+15/12/2026;09:07;40;estimée;Alex;Hyper-V et domaine;Copier les disques de srv-win et srv-veeam vers HV-ALEX
+15/12/2026;10:16;20;estimée;Tao;Ansible;Écrire le rôle Ansible de la supervision
+15/12/2026;11:28;30;estimée;Alex;Hyper-V et domaine;Ramener srv-win et srv-veeam sur Hyper-V (environ 15 min de coupure)
+15/12/2026;11:38;20;estimée;Tao;Ansible;Écrire le rôle Ansible de l'hôte KVM
+15/12/2026;14:01;20;estimée;Tao;Ansible;Écrire le rôle Ansible du labo DHCP
+15/12/2026;14:06;30;estimée;Alex;Réseau;Relier le serveur 2 au réseau commun VXLAN (gw-hv)
+15/12/2026;15:16;17;estimée;Tao;Ansible;Enchaîner les playbooks
+15/12/2026;16:42;10;estimée;Alex;Hyper-V et domaine;Créer le domaine taoalex.lan sur srv-win
+15/12/2026;17:26;5;estimée;Alex;Hyper-V et domaine;Joindre srv-veeam au domaine
+16/12/2026;08:09;5;estimée;Tao;Réseau;Ajouter le serveur 2 au schéma Isomesh
+16/12/2026;08:15;20;estimée;Alex;Hyper-V et domaine;Remplir le DNS de taoalex.lan
+16/12/2026;08:20;20;estimée;Alex;Hyper-V et domaine;Distribuer les adresses du VLAN 120 par DHCP
+16/12/2026;09:04;10;estimée;Tao;Ansible;Supprimer pve-n4 puis le recréer par Ansible (5 min 24 s)
+16/12/2026;10:00;20;estimée;Alex;Hyper-V et domaine;Déployer l'agent GLPI par GPO
+16/12/2026;13:36;15;estimée;Tao;Supervision;Superviser les machines Windows du serveur 2
+16/12/2026;13:45;10;estimée;Alex;Hyper-V et domaine;Vérifier l'inventaire GLPI du poste PAPA
+16/12/2026;13:59;10;estimée;Tao;Réseau;Ajouter le domaine et PAPA au schéma Isomesh
+16/12/2026;16:40;60;estimée;Alex;Ansible;Documenter ce qu'on a fait avec Ansible
+16/12/2026;17:05;50;estimée;Tao;Gestion de projet et rapport;Écrire la synthèse et le tableau de bord
+16/12/2026;17:05;50;estimée;Alex;Gestion de projet et rapport;Écrire la synthèse et le tableau de bord
