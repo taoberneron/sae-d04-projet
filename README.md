@@ -6,6 +6,15 @@ SAÉ 3.DevCloud.04 · Tao Berneron et Alexandre Dimopoulos · BUT R&T 2e année,
 
 **Notre recommandation : Proxmox VE pour les serveurs Linux, [Hyper-V](docs/hyper-v.md) pour les serveurs Windows.**
 
+| Solution | Coût sur 3 ans¹ | Facilité | Résiste aux pannes | Notre avis |
+|---|---:|---|---|---|
+| VMware (situation actuelle) | 27 100 € | bonne | bonne (non testée) | trop cher |
+| **Proxmox VE + [Hyper-V](docs/hyper-v.md)** | **5 500 €** | bonne | bonne, prouvée | **recommandé** |
+| Proxmox VE seul | 7 700 € | bonne | bonne, prouvée | bon choix si peu de Windows |
+| Hyper-V seul | 4 900 € | bonne | non testée | paie Windows même pour Linux |
+| [XCP-ng](docs/essais-xcpng-incus-pve7.md) | 9 300 € | moyenne | bonne (non testée) | rien de plus que Proxmox, plus cher |
+| [KVM seul](docs/kvm-seul.md) | 3 300 € | faible | faible | tout se fait à la main |
+
 **L'économie.** Passer de VMware à Proxmox VE + Hyper-V économise environ **21 700 € sur 3 ans** pour 2 serveurs, support compris. Les licences Windows (3 300 €) restent dues dans tous les cas, quel que soit le choix.
 
 <p align="center"><img src="docs/img/synthese/comparatif-radar.png" alt="Comparatif des hyperviseurs testés" width="520"></p>
