@@ -1,0 +1,10 @@
+---
+- name: Image Debian 13 cloud dans le partage backup-sae
+  hosts: pve_physique
+  roles:
+    - vm_template
+
+- name: Template Debian 13 cloud-init (VM 9000, stockage vm-ceph)
+  hosts: "{{ groups['pve_cluster'] | first }}"
+  roles:
+    - vm_template

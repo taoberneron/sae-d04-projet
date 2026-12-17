@@ -1,0 +1,21 @@
+---
+# Côté pve-sae : déposer l'image cloud dans le partage NFS backup-sae
+- name: Copier l'image cloud dans le partage NFS (sur pve-sae)
+  ansible.builtin.copy:
+    src: "{{ vm_template_image_src }}/{{ vm_template_image }}"
+    dest: "{{ vm_template_import_dir }}/{{ vm_template_image }}"
+    remote_src: true
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Vérifier la somme SHA512 de l'image
+  ansible.builtin.stat:
+    path: "{{ vm_template_import_dir }}/{{ vm_template_image }}"
+    checksum_algorithm: sha512
+  register: vm_template_image_stat
+
+- name: Refuser une image corrompue
+  ansible.builtin.assert:
+    that: vm_template_image_stat.stat.checksum == vm_template_image_sha512
+    fail_msg: "SHA512 différente de celle publiée par Debian"

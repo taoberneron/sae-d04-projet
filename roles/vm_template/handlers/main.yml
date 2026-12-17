@@ -1,0 +1,5 @@
+---
+# L'image cloud fait 3 Gio
+- name: Agrandir le disque du template
+  ansible.builtin.command: qm disk resize {{ vm_template_vmid }} scsi0 {{ vm_template_disk_size }}
+  changed_when: true

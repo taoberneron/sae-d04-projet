@@ -1,0 +1,8 @@
+---
+- name: Image cloud sur pve-sae
+  ansible.builtin.include_tasks: image.yml
+  when: inventory_hostname in groups['pve_physique']
+
+- name: Template dans le cluster
+  ansible.builtin.include_tasks: template.yml
+  when: inventory_hostname in groups['pve_cluster']

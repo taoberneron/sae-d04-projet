@@ -1,0 +1,18 @@
+---
+# Image cloud déjà téléchargée sur pve-sae (test KVM nu), avec sa somme SHA512
+vm_template_image: debian-13-genericcloud-amd64.qcow2
+vm_template_image_src: /var/lib/vz/import
+vm_template_image_sha512: f5bb8e84eb2b99de53f38b2cfaad68364bdcebace3007235c367678f03b628d18b09fc20ee214c25c85a6f3e6eb4cdb68fce9978337e8939ca1f35d76ecf8407
+# backup-sae accepte le contenu « import » : l'image y est vue par tous les nœuds
+vm_template_import_dir: /vmdata/backup-sae/import
+vm_template_import_storage: backup-sae
+
+vm_template_vmid: 9000
+vm_template_name: debian13-cloud
+vm_template_storage: vm-ceph
+vm_template_disk_size: 8G
+vm_template_memory: 1024
+vm_template_cores: 1
+vm_template_bridge: vmbr0
+vm_template_ciuser: debian
+vm_template_ssh_pubkey: "{{ lookup('ansible.builtin.file', '~/.ssh/id_ed25519.pub') }}"

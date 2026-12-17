@@ -1,0 +1,43 @@
+---
+# Côté cluster : créer la VM et la figer en template
+- name: Déposer la clé SSH publique pour cloud-init
+  ansible.builtin.copy:
+    dest: /root/sae-cloudinit.pub
+    content: "{{ vm_template_ssh_pubkey }}\n"
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Créer la VM du template à partir de l'image cloud
+  ansible.builtin.command: >-
+    qm create {{ vm_template_vmid }}
+    --name {{ vm_template_name }}
+    --ostype l26 --machine q35 --cpu host
+    --cores {{ vm_template_cores }} --memory {{ vm_template_memory }}
+    --net0 virtio,bridge={{ vm_template_bridge }}
+    --scsihw virtio-scsi-single
+    --scsi0 {{ vm_template_storage }}:0,import-from={{ vm_template_import_storage }}:import/{{ vm_template_image }},discard=on,iothread=1,ssd=1
+    --ide2 {{ vm_template_storage }}:cloudinit
+    --boot order=scsi0
+    --serial0 socket --vga serial0
+    --agent enabled=1
+    --ciuser {{ vm_template_ciuser }}
+    --sshkeys /root/sae-cloudinit.pub
+    --ipconfig0 ip=dhcp
+  args:
+    creates: "/etc/pve/nodes/{{ inventory_hostname }}/qemu-server/{{ vm_template_vmid }}.conf"
+  notify: Agrandir le disque du template
+
+- name: Agrandir le disque avant de figer le template
+  ansible.builtin.meta: flush_handlers
+
+- name: Lire la configuration de la VM
+  ansible.builtin.command: qm config {{ vm_template_vmid }}
+  register: vm_template_config
+  changed_when: false
+  check_mode: false
+
+- name: Transformer la VM en template
+  ansible.builtin.command: qm template {{ vm_template_vmid }}
+  when: "'template: 1' not in vm_template_config.stdout"
+  changed_when: true
