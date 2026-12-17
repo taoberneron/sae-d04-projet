@@ -1,0 +1,48 @@
+---
+# Ajoute un nœud Proxmox au cluster : VM sur pve-sae, installation automatique, puis cluster.
+# Usage : ansible-playbook playbooks/12-nouveau-noeud.yml -e noeud=pve-n4
+- name: VM et installation automatique du nouveau nœud
+  hosts: pve_physique
+  vars:
+    pve_node_vm_name: "{{ noeud | default('pve-n4') }}"
+    pve_node_vm_vmid: "{{ hostvars[pve_node_vm_name].pve_vmid }}"
+    pve_node_vm_ip: "{{ hostvars[pve_node_vm_name].ansible_host }}"
+  roles:
+    - pve_node_vm
+
+- name: Confiance SSH entre le nouveau nœud et le cluster
+  hosts: "{{ noeud | default('pve-n4') }}"
+  tasks:
+    - name: Lire la clé SSH root du nouveau nœud
+      ansible.builtin.slurp:
+        src: /root/.ssh/id_rsa.pub
+      register: noeud_cle
+
+    - name: Autoriser cette clé sur le cluster (fichier partagé /etc/pve/priv)
+      ansible.builtin.lineinfile:
+        path: /etc/pve/priv/authorized_keys
+        line: "{{ noeud_cle.content | b64decode | trim }}"
+      delegate_to: "{{ groups['pve_cluster'] | first }}"
+
+    # Le VLAN 99 n'est pas encore configuré : on lit la clé par l'adresse d'administration
+    - name: Lire la clé d'hôte du premier nœud
+      ansible.builtin.command: ssh-keyscan -t rsa,ed25519 {{ hostvars[groups['pve_cluster'] | first].ansible_host }}
+      register: noeud_keyscan
+      changed_when: false
+
+    - name: Faire confiance au premier nœud (pvecm add --use_ssh)
+      ansible.builtin.known_hosts:
+        name: "{{ hostvars[groups['pve_cluster'] | first].ceph_ip }}"
+        key: "{{ item | regex_replace('^\\S+', hostvars[groups['pve_cluster'] | first].ceph_ip) }}"
+      loop: "{{ noeud_keyscan.stdout_lines | reject('match', '^#') | list }}"
+
+- name: Base Proxmox et ajout au cluster
+  hosts: "{{ noeud | default('pve-n4') }}"
+  roles:
+    - pve_base
+    - pve_cluster
+
+- name: Paquets CEPH (client, sans démon)
+  hosts: "{{ noeud | default('pve-n4') }}"
+  roles:
+    - ceph

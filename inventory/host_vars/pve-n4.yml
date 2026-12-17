@@ -1,0 +1,8 @@
+---
+# Client CEPH seulement : pas de MON, MGR ni OSD (vmdata déjà à 66 %)
+ceph_daemons: false
+ceph_osd_disks: []
+# Clé d'hôte inconnue tant que le nœud n'est pas installé
+ansible_ssh_extra_args: -o StrictHostKeyChecking=accept-new
+# Installation automatique : noms de cartes ens18/ens19 (pas de renommage en nic0/nic1)
+pve_cluster_ceph_iface: ens19
