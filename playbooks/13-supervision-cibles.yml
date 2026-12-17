@@ -1,0 +1,9 @@
+---
+# Cibles Prometheus, règles et Alertmanager seulement (sans pve-exporter ni Grafana, donc sans le vault)
+- name: Cibles et alertes sur srv-monitor
+  hosts: srv-monitor
+  tasks:
+    - name: Configuration Prometheus et Alertmanager
+      ansible.builtin.include_role:
+        name: monitoring
+        tasks_from: prometheus_config.yml
