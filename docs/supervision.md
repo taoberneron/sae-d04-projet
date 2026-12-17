@@ -1,8 +1,10 @@
 # Supervision : Prometheus, Grafana et alertes
 
-*Auteur : Tao*
+*Auteur : Tao · Dates : du 07/12 au 16/12 · Temps passé : ≈ 54 min (détail dans le [journal](journal.md))*
 
 [Retour au rapport](../RAPPORT.md)
+
+La VM srv-monitor relève l'état des Proxmox, de [CEPH](ceph.md) et des VM avec Prometheus, et l'affiche dans Grafana. Quand un service tombe, Alertmanager envoie un mail sur [srv-mail](serveur-mail-pki.md). Le 16 décembre, on a ajouté les trois machines Windows du serveur 2, leurs alertes dans Grafana, et l'état matériel des deux serveurs lu dans les iLO.
 
 ## Ce qu'on a fait
 
@@ -53,3 +55,16 @@ Le 16/12, les trois machines Windows du serveur 2 sont entrées dans la supervis
 ![20261216-1336_prometheus-cibles-windows](img/20261216-1336_prometheus-cibles-windows.png)
 
 Dans Prometheus, le job windows : [HV-ALEX](hyper-v.md), srv-win et srv-veeam, les trois machines Windows du serveur 2, sont UP.
+
+## Résultat
+
+| Mesure | Résultat |
+|---|---|
+| Cibles suivies le 16/12 | 24 sur 24, dont les 3 machines Windows |
+| Alerte après la coupure d'un service | 87 s |
+| Mail d'alerte | reçu 98 s après la coupure |
+| Alerte Windows dans Grafana | mail reçu 30 s après le déclenchement |
+
+## Preuves
+
+- Code [Ansible](ansible.md) : [monitoring](../roles/monitoring) · [07-monitoring.yml](../playbooks/07-monitoring.yml) · [13-supervision-cibles.yml](../playbooks/13-supervision-cibles.yml)
