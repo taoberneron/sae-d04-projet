@@ -1,0 +1,83 @@
+---
+- name: Installer l'outil d'installation automatique
+  ansible.builtin.apt:
+    name: proxmox-auto-install-assistant
+    state: present
+
+- name: Dossier de travail
+  ansible.builtin.file:
+    path: "{{ pve_node_vm_work_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: Fichier de réponse
+  ansible.builtin.template:
+    src: answer.toml.j2
+    dest: "{{ pve_node_vm_work_dir }}/{{ pve_node_vm_name }}.toml"
+    owner: root
+    group: root
+    mode: "0600"
+  register: pve_node_vm_answer
+
+- name: Valider le fichier de réponse
+  ansible.builtin.command: >-
+    proxmox-auto-install-assistant validate-answer
+    {{ pve_node_vm_work_dir }}/{{ pve_node_vm_name }}.toml
+  changed_when: false
+  check_mode: false
+
+# Sans ça, une ISO déjà présente garde l'ancien fichier de réponse (ex. ancien mot de passe)
+- name: Supprimer l'ISO si le fichier de réponse a changé
+  ansible.builtin.file:
+    path: "{{ pve_node_vm_iso_dir }}/{{ pve_node_vm_name }}-auto.iso"
+    state: absent
+  when: pve_node_vm_answer.changed  # noqa: no-handler (doit passer avant la préparation de l'ISO, pas en fin de jeu)
+
+- name: Préparer l'ISO avec le fichier de réponse intégré
+  ansible.builtin.command: >-
+    proxmox-auto-install-assistant prepare-iso {{ pve_node_vm_iso_src }}
+    --fetch-from iso
+    --answer-file {{ pve_node_vm_work_dir }}/{{ pve_node_vm_name }}.toml
+    --output {{ pve_node_vm_iso_dir }}/{{ pve_node_vm_name }}-auto.iso
+  args:
+    creates: "{{ pve_node_vm_iso_dir }}/{{ pve_node_vm_name }}-auto.iso"
+
+- name: Créer la VM du nœud (même modèle que pve-n1 à pve-n3)
+  ansible.builtin.command: >-
+    qm create {{ pve_node_vm_vmid }}
+    --name {{ pve_node_vm_name }}
+    --ostype l26 --machine q35 --cpu host
+    --cores {{ pve_node_vm_cores }} --memory {{ pve_node_vm_memory }} --balloon 0
+    --scsihw virtio-scsi-single
+    --scsi0 {{ pve_node_vm_storage }}:{{ pve_node_vm_disk }},discard=on,iothread=1,ssd=1
+    --net0 virtio={{ pve_node_vm_mac }},bridge=vmbr0
+    --net1 virtio,bridge=vmbr1,tag=99
+    --ide2 local:iso/{{ pve_node_vm_name }}-auto.iso,media=cdrom
+    --boot order=scsi0;ide2
+    --agent enabled=1
+  args:
+    creates: "/etc/pve/qemu-server/{{ pve_node_vm_vmid }}.conf"
+  notify: Démarrer la VM du nœud
+
+- name: Lancer l'installation maintenant
+  ansible.builtin.meta: flush_handlers
+
+- name: Attendre la fin de l'installation (SSH du nouveau nœud)
+  ansible.builtin.wait_for:
+    host: "{{ pve_node_vm_ip }}"
+    port: 22
+    timeout: 1800
+    sleep: 15
+
+- name: Lire la configuration de la VM
+  ansible.builtin.command: qm config {{ pve_node_vm_vmid }}
+  register: pve_node_vm_config
+  changed_when: false
+  check_mode: false
+
+- name: Retirer l'ISO du lecteur
+  ansible.builtin.command: qm set {{ pve_node_vm_vmid }} --ide2 none,media=cdrom
+  when: "pve_node_vm_name + '-auto.iso' in pve_node_vm_config.stdout"
+  changed_when: true

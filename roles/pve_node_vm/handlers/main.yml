@@ -1,0 +1,5 @@
+---
+# L'ISO préparée lance l'installation sans question
+- name: Démarrer la VM du nœud
+  ansible.builtin.command: qm start {{ pve_node_vm_vmid }}
+  changed_when: true

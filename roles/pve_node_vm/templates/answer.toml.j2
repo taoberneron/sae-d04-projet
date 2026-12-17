@@ -1,0 +1,24 @@
+# Installation automatique de Proxmox VE ({{ pve_node_vm_name }})
+[global]
+keyboard = "{{ pve_node_vm_keyboard }}"
+country = "fr"
+fqdn = "{{ pve_node_vm_name }}.{{ sae_domain }}"
+mailto = "root@localhost"
+timezone = "{{ pve_node_vm_timezone }}"
+root-password-hashed = "{{ pve_node_vm_root_password_hash }}"
+root-ssh-keys = [
+{% for key in pve_node_vm_ssh_keys %}
+  "{{ key }}",
+{% endfor %}
+]
+
+[network]
+source = "from-answer"
+cidr = "{{ pve_node_vm_ip }}/16"
+dns = "{{ sae_dns }}"
+gateway = "{{ sae_gateway }}"
+filter.ID_NET_NAME_MAC = "*{{ pve_node_vm_mac | lower | replace(':', '') }}"
+
+[disk-setup]
+filesystem = "ext4"
+disk-list = ["sda"]

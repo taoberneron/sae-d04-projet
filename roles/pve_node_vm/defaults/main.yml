@@ -1,0 +1,18 @@
+---
+# Nœud à créer : variables lues dans l'inventaire (pve_vmid, ansible_host, ceph_ip)
+pve_node_vm_name: pve-n4
+pve_node_vm_memory: 8192
+pve_node_vm_cores: 4
+pve_node_vm_disk: 32
+pve_node_vm_storage: vmdata
+pve_node_vm_iso_src: /var/lib/vz/template/iso/proxmox-ve_9.3-1.iso
+pve_node_vm_iso_dir: /var/lib/vz/template/iso
+pve_node_vm_work_dir: /root/sae-auto-install
+# Adresse MAC fixe : le fichier de réponse s'en sert pour choisir la carte d'administration
+pve_node_vm_mac: BC:24:11:00:03:04
+pve_node_vm_keyboard: fr
+pve_node_vm_timezone: Europe/Paris
+pve_node_vm_ssh_keys:
+  - "{{ lookup('ansible.builtin.file', '~/.ssh/id_ed25519.pub') }}"
+# Empreinte du mot de passe root (SHA-512), jamais le mot de passe en clair
+pve_node_vm_root_password_hash: "{{ vault_pve_node_root_password_hash }}"
