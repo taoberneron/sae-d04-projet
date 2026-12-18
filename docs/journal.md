@@ -94,3 +94,26 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | 14:06 | ≈ 30 min | Alex | Relier le serveur 2 au réseau commun VXLAN (gw-hv) |
 | 16:42 | ≈ 10 min | Alex | Créer le domaine taoalex.lan sur srv-win |
 | 17:26 | ≈ 5 min | Alex | Joindre srv-veeam au domaine |
+ 
+## Mercredi 16 décembre 2026
+ 
+| Heure | Durée | Qui | Action |
+|---|---|---|---|
+| 08:15 | ≈ 20 min | Alex | Remplir le DNS de taoalex.lan |
+| 08:20 | ≈ 20 min | Alex | Distribuer les adresses du VLAN 120 par DHCP |
+| 10:00 | ≈ 20 min | Alex | Déployer l'agent GLPI par GPO |
+| 13:45 | ≈ 10 min | Alex | Vérifier l'inventaire GLPI du poste PAPA |
+| 16:40 | ≈ 1 h 00 | Alex | Documenter ce qu'on a fait avec Ansible |
+| 17:05 | ≈ 1 h 40 | Tao et Alex | Écrire la synthèse et le tableau de bord |
+ 
+## Jeudi 17 décembre 2026
+ 
+| Heure | Durée | Qui | Action |
+|---|---|---|---|
+| 17:00 | ≈ 1 h 20 | Tao et Alex | Relire et corriger le compte rendu |
+ 
+## Vendredi 18 décembre 2026
+ 
+| Heure | Durée | Qui | Action |
+|---|---|---|---|
+| 09:00 | ≈ 3 h 00 | Tao et Alex | Restructurer le rendu selon le plan de correction du prof (synthèse, rapport, PDF) |
