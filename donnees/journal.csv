@@ -122,3 +122,16 @@ date;heure;duree_min;duree;qui;theme;action
 16/12/2026;16:40;60;estimée;Alex;Ansible;Documenter ce qu'on a fait avec Ansible
 16/12/2026;17:05;50;estimée;Tao;Gestion de projet et rapport;Écrire la synthèse et le tableau de bord
 16/12/2026;17:05;50;estimée;Alex;Gestion de projet et rapport;Écrire la synthèse et le tableau de bord
+17/12/2026;08:33;65;estimée;Tao;Proxmox et cluster;Rédiger la page du modèle cloud-init créé le 09/12 (texte et captures)
+17/12/2026;10:41;15;estimée;Tao;Ansible;Écrire le rôle Ansible du modèle cloud-init
+17/12/2026;11:19;65;estimée;Tao;Proxmox et cluster;Rédiger la partie Packer de la page (modèle construit le 09/12)
+17/12/2026;12:44;64;estimée;Tao;Proxmox et cluster;Rédiger la partie clone du modèle et relancer un clone pour les captures
+17/12/2026;15:47;15;estimée;Tao;Ansible;Écrire le rôle Ansible pour créer un nœud
+17/12/2026;17:00;40;estimée;Tao;Gestion de projet et rapport;Relire et corriger le compte rendu
+17/12/2026;17:00;40;estimée;Alex;Gestion de projet et rapport;Relire et corriger le compte rendu
+17/12/2026;17:06;15;estimée;Tao;Ansible;Ajouter pve-n4 au cluster par Ansible
+17/12/2026;17:29;15;estimée;Tao;Ansible;Mettre à jour les cibles de la supervision
+18/12/2026;09:00;90;estimée;Tao;Gestion de projet et rapport;Restructurer le rendu selon le plan de correction du prof (synthèse, rapport, PDF)
+18/12/2026;09:00;90;estimée;Alex;Gestion de projet et rapport;Restructurer le rendu selon le plan de correction du prof (synthèse, rapport, PDF)
+18/12/2026;16:30;10;estimée;Tao;Gestion de projet et rapport;Remettre à blanc les deux serveurs (suppression des volumes RAID, réinitialisation de l'iLO)
+18/12/2026;16:30;10;estimée;Alex;Gestion de projet et rapport;Remettre à blanc les deux serveurs (suppression des volumes RAID, réinitialisation de l'iLO)

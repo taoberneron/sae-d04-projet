@@ -300,6 +300,32 @@ def radar():
     save(fig, "comparatif-radar.png")
 
 
+
+# Répartition du travail : commits et heures
+def repartition():
+    commits = {r["qui"]: int(r["commits"]) for r in lire("commits.csv")}
+    j = lire("journal.csv")
+    heures_ = {q: sum(int(r["duree_min"]) for r in j if r["qui"] == q) for q in ["Tao", "Alex"]}
+    fig, axes = plt.subplots(1, 2, figsize=(8, 3.6))
+    for ax, titre, vals, fmt in [
+        (axes[0], "Commits", commits, lambda v: f"{v} commits"),
+        (axes[1], "Heures", heures_, h_min),
+    ]:
+        qui = ["Tao", "Alex"]
+        tot = sum(vals[q] for q in qui)
+        ax.pie([vals[q] for q in qui], colors=[COULEUR[q] for q in qui], startangle=90, counterclock=False,
+               wedgeprops=dict(width=0.38, edgecolor="white", linewidth=2))
+        ax.text(0, 0.08, titre, ha="center", va="center", fontsize=11, fontweight="semibold")
+        ax.text(0, -0.14, fmt(tot) if fmt is h_min else f"{tot} au total", ha="center", va="center",
+                fontsize=9.5, color=TEXTE2)
+        for k, q in enumerate(qui):
+            ax.text(0, -1.25 - 0.2 * k, f"{q} : {fmt(vals[q])} ({round(100 * vals[q] / tot)} %)",
+                    ha="center", va="center", fontsize=10.5, color=COULEUR[q], fontweight="semibold")
+        ax.set_xlim(-1.3, 1.3)
+        ax.set_ylim(-1.75, 1.15)
+        ax.set_aspect("equal")
+    save(fig, "repartition.png")
+
 planning()
 coupures()
 qui()
@@ -308,4 +334,5 @@ perfs()
 heures()
 couts()
 radar()
+repartition()
 print("Graphiques écrits dans", OUT)

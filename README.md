@@ -34,11 +34,13 @@ SAÉ 3.DevCloud.04 · Tao Berneron et Alexandre Dimopoulos · BUT R&T 2e année,
 - Le support payant de Proxmox est conseillé en production, et l'équipe devra être formée à Proxmox.
 - Le prix de VMware est une estimation : Broadcom ne publie pas de tarif, seul un devis le confirmera.
 
-**Le coût du projet en temps** : environ 47 heures de travail à deux, du 7 au 16 décembre (dont 27 heures estimées après coup).
+**Le coût du projet en temps** : environ 55 heures de travail à deux, du 7 au 18 décembre (dont 35 heures estimées après coup).
 
 ![Heures passées par thème et par personne](docs/img/synthese/heures-par-theme.png)
 
+<p align="center"><img src="docs/img/synthese/repartition.png" alt="Répartition des commits et des heures entre Tao et Alex" width="520"></p>
 
+*Qui a fait quoi : nombre de commits de chacun (hors commit de fusion) et heures du [journal](docs/journal.md).*
 
 ¹ Scénario : 2 serveurs de 24 cœurs, 3 ans, 10 serveurs virtuels dont 3 Windows. Prix publics de Proxmox, Microsoft et Vates relevés en décembre 2026 ; estimation publique pour VMware. Hypothèses et sources dans le rapport technique, partie 8.
 

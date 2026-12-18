@@ -2,7 +2,9 @@
 
 [Retour au rapport](../RAPPORT.md)
 
-Chaque ligne est une action, avec son heure de début (heure de Paris) et sa durée. Les durées **mesurées** sont notées sur le moment (début et fin). Les durées marquées **≈** sont estimées.
+Chaque ligne est une action, avec son heure de début (heure de Paris) et sa durée. Les durées **mesurées** viennent de notre suivi horodaté (début et fin notés sur le moment). Les durées marquées **≈** sont estimées après coup, à partir des captures et des commits. 
+
+Ce journal a été reconstruit le 18/12 à partir de notre suivi d'origine, pour corriger des heures qui ne correspondaient pas aux captures. Les dates des commits sont celles de la rédaction dans le dépôt, pas celles des actions.
 
 ## Lundi 7 décembre 2026
 
