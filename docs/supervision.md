@@ -56,6 +56,25 @@ Le 16/12, les trois machines Windows du serveur 2 sont entrées dans la supervis
 
 Dans Prometheus, le job windows : [HV-ALEX](hyper-v.md), srv-win et srv-veeam, les trois machines Windows du serveur 2, sont UP.
 
+### 6. Relever l'état matériel de l'iLO du serveur 1
+
+Le 18/12, on a créé dans l'iLO du serveur 1 (10.202.0.128) un compte `supervision` qui n'a que le droit « Login », puis on l'a enregistré sur srv-monitor. Le job ilo de Prometheus lit l'iLO par idrac_exporter. La cible du serveur 1 est passée UP au relevé de 11:26:46. Celle du serveur 2 (10.202.0.130) reste DOWN (HTTP 500), car son iLO n'a pas encore de compte de supervision.
+
+| Élément | Valeur relevée |
+|---|---|
+| Machine | HPE ProLiant DL360 Gen10 Plus, iLO 5 v3.20 |
+| Températures | air entrant 26 °C, CPU 1 et 2 à 40 °C (boîtiers 51 et 49 °C), mémoire 35 à 36 °C ; les plus chaudes : carte réseau LOM 68 °C et BMC 66 °C |
+| Ventilateurs | 7 sur 7 OK, tous à 27 % |
+| Alimentations | n° 1 OK, 225 V en entrée, 243 W fournis ; n° 2 `Critical`, 0 V en entrée |
+| Stockage et batterie | contrôleur HPE MR416i-a OK, cache de 4 Gio OK (il porte l'état de la batterie, à 31 °C), 6 SSD SAS de 960 Go OK |
+| État global | `Warning` |
+
+L'alimentation n° 2 ne reçoit pas de courant. Les alertes Grafana « iLO - alimentation en panne » et « iLO - état global dégradé » se sont donc déclenchées dès la première mesure : la supervision a signalé un vrai défaut.
+
+![20261218_prometheus-cibles-ilo](img/20261218_prometheus-cibles-ilo.png)
+
+Dans Prometheus, page Targets, le job ilo : le serveur 1 est UP, le serveur 2 est DOWN.
+
 ## Résultat
 
 | Mesure | Résultat |
@@ -64,6 +83,7 @@ Dans Prometheus, le job windows : [HV-ALEX](hyper-v.md), srv-win et srv-veeam, l
 | Alerte après la coupure d'un service | 87 s |
 | Mail d'alerte | reçu 98 s après la coupure |
 | Alerte Windows dans Grafana | mail reçu 30 s après le déclenchement |
+| iLO du serveur 1 le 18/12 | cible UP, alimentation n° 2 en panne détectée à la première mesure |
 
 ## Preuves
 
