@@ -230,7 +230,7 @@ Les quatre VM ont quitté VMware sans perte de données, et les deux hyperviseur
 | Prix VMware non publié | le coût de VMware est une estimation | demander un devis |
 | Compétences | l'équipe connaît mieux VMware et Windows | former à Proxmox, prendre le support |
 
-La remise à blanc des deux serveurs (suppression des volumes RAID, réinitialisation de l'iLO) sera faite et documentée en fin de projet.
+La remise à blanc des deux serveurs (suppression des volumes RAID, réinitialisation de l'iLO) a été faite le 18/12, en fin de projet.
 
 ## 12. Glossaire
 

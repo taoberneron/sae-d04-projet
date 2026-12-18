@@ -117,3 +117,4 @@ Chaque ligne est une action, avec son heure de début (heure de Paris) et sa dur
 | Heure | Durée | Qui | Action |
 |---|---|---|---|
 | 09:00 | ≈ 3 h 00 | Tao et Alex | Restructurer le rendu selon le plan de correction du prof (synthèse, rapport, PDF) |
+| 16:30 | ≈ 20 min | Tao et Alex | Remettre à blanc les deux serveurs (suppression des volumes RAID, réinitialisation de l'iLO) |
