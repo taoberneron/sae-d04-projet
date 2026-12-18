@@ -1,0 +1,4 @@
+stockage;lecture_iops;ecriture_iops
+ZFS avec VirtIO;136540;85640
+ZFS en SATA émulé;32251;28284
+CEPH imbriqué, VirtIO;19768;4440

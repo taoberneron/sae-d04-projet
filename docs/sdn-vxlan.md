@@ -20,6 +20,7 @@ Dans le SDN, page Zones (1), le cadre 2 montre la zone saevx, de type vxlan, ave
 
 La zone saez porte les trois réseaux communs jusqu'à gw-hv, sur [Hyper-V](hyper-v.md).
 
+Depuis le 18 décembre, gw-hv ne fait plus que le transport : elle termine les tunnels et les ponte vers le vSwitch SAE-trunk. Les passerelles des VLAN et les règles sont sur le pare-feu OPNsense, voir [pare-feu-opnsense](pare-feu-opnsense.md).
 
 ![fig34-saez](img/fig34-saez.png)
 

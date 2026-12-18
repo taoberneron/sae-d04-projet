@@ -1,0 +1,2 @@
+f5d41ed3002e83a9e381856ab8d472d842eb4b9d 2026-09-21
+https://github.com/netinvent/windows_exporter_installer (BSD-3-Clause, Orsiris de Jong / NetInvent)

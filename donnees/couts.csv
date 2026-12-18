@@ -1,0 +1,11 @@
+solution;poste;montant_usd;montant_eur;source
+VMware vSphere Foundation partout;Abonnement VVF : 2 serveurs × 2 processeurs × 16 cœurs minimum facturés = 64 cœurs × 135 $ × 3 ans (support inclus);25920;23878;Estimation atonementlicensing.com (Broadcom ne publie pas de tarif)
+VMware vSphere Foundation partout;Windows Server Standard pour 3 VM Windows : 2 licences de 24 cœurs;3528;3250;Microsoft, prix public 1 176 $ les 16 cœurs
+Proxmox VE + Hyper-V (notre choix);Proxmox VE : support Basic sur le serveur 1, 2 processeurs × 370 € × 3 ans;;2220;proxmox.com, tarifs des abonnements
+Proxmox VE + Hyper-V (notre choix);Windows Server Standard sur le serveur 2 : 2 licences de 24 cœurs, Hyper-V inclus;3528;3250;Microsoft, prix public 1 176 $ les 16 cœurs
+Proxmox VE partout;Proxmox VE : support Basic sur les 2 serveurs, 4 processeurs × 370 € × 3 ans;;4440;proxmox.com, tarifs des abonnements
+Proxmox VE partout;Windows Server Standard pour 3 VM Windows : 2 licences de 24 cœurs;3528;3250;Microsoft, prix public 1 176 $ les 16 cœurs
+Hyper-V partout;Windows Server Standard sur le serveur 2 : 2 licences de 24 cœurs;3528;3250;Microsoft, prix public 1 176 $ les 16 cœurs
+Hyper-V partout;Windows Server Standard sur le serveur 1, pour l'hôte Hyper-V seul : 1 licence de 24 cœurs;1764;1625;Microsoft, prix public 1 176 $ les 16 cœurs
+XCP-ng partout;Vates VMS Essential (jusqu'à 3 hôtes) : 2 000 € par an × 3 ans;;6000;vates.tech, tarifs et support
+XCP-ng partout;Windows Server Standard pour 3 VM Windows : 2 licences de 24 cœurs;3528;3250;Microsoft, prix public 1 176 $ les 16 cœurs

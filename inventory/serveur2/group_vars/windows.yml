@@ -1,0 +1,9 @@
+---
+# Connexion WinRM. Le mot de passe va dans un fichier chiffré :
+#   ansible-vault create inventory/group_vars/windows_vault.yml
+#   (contenu : vault_windows_password: "...")
+ansible_connection: winrm
+ansible_winrm_transport: ntlm
+ansible_port: 5985
+ansible_user: Administrateur
+ansible_password: "{{ vault_windows_password }}"

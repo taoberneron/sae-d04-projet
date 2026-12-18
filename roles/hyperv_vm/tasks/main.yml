@@ -1,0 +1,35 @@
+---
+# Crée une VM sur l'hôte Hyper-V et chronomètre la création,
+# pour comparer avec le rôle pve_node_vm / proxmox_kvm côté Proxmox.
+
+- name: La VM existe-t-elle déjà ?
+  ansible.windows.win_shell: |
+    if (Get-VM -Name '{{ hyperv_vm_name }}' -ErrorAction SilentlyContinue) { 'present' } else { 'absent' }
+  register: hyperv_vm_exists
+  changed_when: false
+
+- name: Créer la VM (chronométré)
+  ansible.windows.win_shell: |
+    $ErrorActionPreference = 'Stop'
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    $vhd = Join-Path '{{ hyperv_vm_path }}' '{{ hyperv_vm_name }}\{{ hyperv_vm_name }}.vhdx'
+    New-VM -Name '{{ hyperv_vm_name }}' -Generation {{ hyperv_vm_generation }} `
+      -MemoryStartupBytes {{ hyperv_vm_memory_gb }}GB -Path '{{ hyperv_vm_path }}' `
+      -NewVHDPath $vhd -NewVHDSizeBytes {{ hyperv_vm_disk_gb }}GB -SwitchName '{{ hyperv_vm_switch }}' | Out-Null
+    Set-VMProcessor -VMName '{{ hyperv_vm_name }}' -Count {{ hyperv_vm_cpu }}
+    Set-VMMemory -VMName '{{ hyperv_vm_name }}' -DynamicMemoryEnabled $false
+    Set-VMFirmware -VMName '{{ hyperv_vm_name }}' -SecureBootTemplate '{{ hyperv_vm_secure_boot_template }}'
+    Add-VMDvdDrive -VMName '{{ hyperv_vm_name }}' -Path '{{ hyperv_vm_iso }}'
+    $dvd = Get-VMDvdDrive -VMName '{{ hyperv_vm_name }}'
+    Set-VMFirmware -VMName '{{ hyperv_vm_name }}' -FirstBootDevice $dvd
+    {% if hyperv_vm_start %}Start-VM -Name '{{ hyperv_vm_name }}'{% endif %}
+
+    $sw.Stop()
+    "duree_ms=$($sw.ElapsedMilliseconds)"
+  register: hyperv_vm_create
+  when: hyperv_vm_exists.stdout | trim == 'absent'
+
+- name: Durée de création de la VM sur Hyper-V
+  ansible.builtin.debug:
+    msg: "{{ hyperv_vm_name }} créée en {{ (hyperv_vm_create.stdout | regex_search('duree_ms=(\\d+)', '\\1') | first | int / 1000) | round(1) }} s"
+  when: hyperv_vm_create is not skipped

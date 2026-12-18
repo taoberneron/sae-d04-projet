@@ -1,0 +1,36 @@
+solution;critere;note;verifie_par_nos_tests
+VMware vSphere;Haute disponibilité;3;non
+VMware vSphere;Stockage partagé;3;non
+VMware vSphere;Sauvegarde;3;oui
+VMware vSphere;Migration à chaud;3;non
+VMware vSphere;VM Windows;3;oui
+VMware vSphere;Interface d'administration;3;oui
+VMware vSphere;Communauté, documentation;3;non
+Proxmox VE;Haute disponibilité;3;oui
+Proxmox VE;Stockage partagé;3;oui
+Proxmox VE;Sauvegarde;3;oui
+Proxmox VE;Migration à chaud;3;oui
+Proxmox VE;VM Windows;2;oui
+Proxmox VE;Interface d'administration;3;oui
+Proxmox VE;Communauté, documentation;3;non
+Hyper-V;Haute disponibilité;3;non
+Hyper-V;Stockage partagé;2;non
+Hyper-V;Sauvegarde;3;non
+Hyper-V;Migration à chaud;3;non
+Hyper-V;VM Windows;3;oui
+Hyper-V;Interface d'administration;2;oui
+Hyper-V;Communauté, documentation;3;non
+XCP-ng;Haute disponibilité;3;non
+XCP-ng;Stockage partagé;2;non
+XCP-ng;Sauvegarde;2;non
+XCP-ng;Migration à chaud;3;non
+XCP-ng;VM Windows;2;non
+XCP-ng;Interface d'administration;3;non
+XCP-ng;Communauté, documentation;2;non
+KVM seul;Haute disponibilité;1;non
+KVM seul;Stockage partagé;1;non
+KVM seul;Sauvegarde;1;non
+KVM seul;Migration à chaud;2;non
+KVM seul;VM Windows;2;non
+KVM seul;Interface d'administration;1;oui
+KVM seul;Communauté, documentation;3;non

@@ -1,0 +1,9 @@
+---
+# Dossier où le script du tuteur est copié sur la machine Windows.
+# Il doit être lancé depuis son propre dossier ($MyInvocation).
+windows_exporter_stage_dir: 'C:\NPF\installer'
+# Fichier écrit par le script une fois l'installation faite (sert à l'idempotence).
+windows_exporter_version_file: 'C:\NPF\SCRIPTS\windows_exporter_installer.version'
+windows_exporter_port: 9182
+# Mettre à true pour forcer une réinstallation (nouvelle version du script).
+windows_exporter_force: false

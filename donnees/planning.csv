@@ -1,0 +1,19 @@
+groupe;tache;debut;fin
+Tao · serveur 1 (Proxmox VE);Installation Proxmox, ZFS, labo DHCP;0;1
+Tao · serveur 1 (Proxmox VE);Cluster, CEPH, migration à chaud;1;2
+Tao · serveur 1 (Proxmox VE);Haute disponibilité, pannes, heure, sauvegardes;2;3
+Tao · serveur 1 (Proxmox VE);Supervision : Prometheus, Grafana, alertes;3;4
+Tao · serveur 1 (Proxmox VE);KVM seul, fio, rôles Ansible (aussi le week-end);4;5
+Tao · serveur 1 (Proxmox VE);Zone SDN saez vers le serveur 2;5;6
+Tao · serveur 1 (Proxmox VE);Rôles Ansible, captures, Isomesh, srv-mail;6;7
+Tao · serveur 1 (Proxmox VE);LibreNMS, alertes mail, supervision Windows, certificats;7;8
+Tao · serveur 1 (Proxmox VE);Modèles cloud-init et Packer, pve-n4 par Ansible;8;9
+Tao · serveur 1 (Proxmox VE);Schéma Isomesh refait, supervision de l'iLO;9;10
+Alex · serveur 2 (ESXi puis Hyper-V);ESXi, VM de départ, vCenter, GLPI, Veeam;0;2
+Alex · serveur 2 (ESXi puis Hyper-V);Migrations ESXi vers Proxmox (Veeam);2;4
+Alex · serveur 2 (ESXi puis Hyper-V);Essais XCP-ng, Incus, Proxmox 7 vers 9;4;5
+Alex · serveur 2 (ESXi puis Hyper-V);Import de srv-veeam à froid;5;6
+Alex · serveur 2 (ESXi puis Hyper-V);RAID, Windows Server, Hyper-V, domaine;5;7
+Alex · serveur 2 (ESXi puis Hyper-V);DNS, DHCP, GPO, inventaire GLPI;7;8
+Les deux;Plan du projet, adressage;0;1
+Les deux;Synthèse, relecture, corrections du rendu;7;10

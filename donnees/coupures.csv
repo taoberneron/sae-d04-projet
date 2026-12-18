@@ -1,0 +1,8 @@
+mesure;minutes;libelle;meme_hyperviseur
+Migration à chaud Proxmox → Proxmox;0.000183;11 ms;oui
+Bascule HA après la panne d'un nœud;2.983;2 min 59 s;oui
+srv-win ESXi → Proxmox (Veeam Instant Recovery);5.5;≈ 5 min 30 s;non
+srv-docker ESXi → Proxmox (Veeam, 64 Go);7.333;7 min 20 s;non
+srv-win + srv-veeam Proxmox → Hyper-V (VHDX);15;≈ 15 min;non
+srv-debian ESXi → Proxmox (1re migration Veeam);19.867;19 min 52 s;non
+srv-veeam ESXi → Proxmox (import à froid, 280 Go);28.3;28 min 18 s;non
